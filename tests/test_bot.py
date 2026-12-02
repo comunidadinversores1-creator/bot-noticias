@@ -608,7 +608,7 @@ def _solo(red, titulo: str, resumen: str = "", fuente: str = "coindesk.com"):
 
 
 def test_cupo_reparte_las_diez_a_lo_largo_del_dia(cfg):
-    assert cfg["ritmo"]["max_por_dia"] == 7               # hoy: 4 noticias + 3 promos (las enseñanzas van aparte)
+    assert cfg["ritmo"]["max_por_dia"] == 10              # hoy: 7 noticias + 2-3 promos (las enseñanzas van aparte)
     cfg["ritmo"]["max_por_dia"] = 10
     assert cupo_a_esta_hora(cfg, _local(3)) == 1        # madrugada
     assert cupo_a_esta_hora(cfg, _local(7)) == 1        # arranca el día

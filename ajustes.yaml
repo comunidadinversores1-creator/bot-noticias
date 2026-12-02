@@ -203,13 +203,13 @@ ensenanza:
 
 ritmo:
   zona_horaria: "America/Argentina/Buenos_Aires"
-  max_por_dia: 7                  # noticias + promos por día (4 noticias + 3 promos). Las enseñanzas y las preguntas de X van aparte
+  max_por_dia: 10                 # (2/12: subió de 7 a 10, Eze pidió más noticias) noticias + promos por día (7 noticias + 2-3 promos). Las enseñanzas y las preguntas de X van aparte
   promos_por_dia: 2               # (12/11: bajó de 3 a 2 porque ahora salen 2 campañas diarias: bot + WEEX) cuántas de esas 10 son ventas de tus herramientas y campañas
   horarios_promos: ["10:00", "15:00", "20:00"]   # desde esa hora sale la promo que toca
   # Las noticias comunes salen después de cada uno de estos horarios (lo urgente sale siempre).
   # Así queda el día en Telegram: 7:30 agenda · 8:30 enseñanza · 9:30 noticia · 10:30 promo · 11:30 noticia
   # · 12:30 enseñanza · 14:00 noticia · 15:30 promo · 17:00 noticia · 18:30 enseñanza · 20:30 promo
-  horarios_noticias: ["09:00", "11:00", "14:00", "17:00"]
+  horarios_noticias: ["08:30", "10:30", "12:30", "14:30", "16:30", "18:30", "21:00"]
   horas_entre_promos: 3           # nunca dos promos pegadas
   max_llamados_por_dia: 3         # tope de noticias con "registrate con mi link" (aparte de las promos)
   minutos_entre_publicaciones: 40 # separación mínima entre una y otra (el bot mira una vez por hora)
@@ -1445,8 +1445,8 @@ palabras_clave:
 # ------------------------------------------------------------
 fuentes:
   # --- Tus socios (se aceptan noticias de hasta un día, porque salen pocas) ---
-  - {nombre: "Google Noticias",  url: "https://news.google.com/rss/search?q=Exness%20when%3A1d&hl=es-419&gl=AR&ceid=AR:es-419", idioma: es, peso: 1.2, tema: BROKERS, horas: 24, socio: exness}
-  - {nombre: "Google Noticias",  url: "https://news.google.com/rss/search?q=Exness%20when%3A1d&hl=en-US&gl=US&ceid=US:en", idioma: en, peso: 1.2, tema: BROKERS, horas: 24, socio: exness}
+  - {nombre: "Google Noticias",  url: "https://news.google.com/rss/search?q=Exness%20when%3A1d&hl=es-419&gl=AR&ceid=AR:es-419", idioma: es, peso: 1.2, tema: BROKERS, horas: 12, socio: exness}
+  - {nombre: "Google Noticias",  url: "https://news.google.com/rss/search?q=Exness%20when%3A1d&hl=en-US&gl=US&ceid=US:en", idioma: en, peso: 1.2, tema: BROKERS, horas: 12, socio: exness}
   - {nombre: "Google Noticias",  url: "https://news.google.com/rss/search?q=Binance%20when%3A12h&hl=es-419&gl=AR&ceid=AR:es-419", idioma: es, peso: 1.2, tema: EXCHANGES, horas: 12, socio: binance}
   - {nombre: "Google Noticias",  url: "https://news.google.com/rss/search?q=Binance%20when%3A12h&hl=en-US&gl=US&ceid=US:en", idioma: en, peso: 1.2, tema: EXCHANGES, horas: 12, socio: binance}
   - {nombre: "Google Noticias",  url: "https://news.google.com/rss/search?q=Pionex%20when%3A1d&hl=es-419&gl=AR&ceid=AR:es-419", idioma: es, peso: 1.1, tema: EXCHANGES, horas: 24, socio: pionex}
