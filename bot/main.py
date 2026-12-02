@@ -33,7 +33,7 @@ from .estado import Estado
 from .filtro import Grupo, es_mala_noticia, nombra_prohibido, preparar, puntaje, ya_contada
 from .fuentes import leer_fuentes
 from .imagen import armar_placa, armar_promo, buscar_foto, generar_con_ia, logo_guardado, tal_cual
-from .publicar import ErrorPublicacion, claves_x, x_borrar, telegram_album, telegram_foto, telegram_bajar, telegram_chats, telegram_novedades, telegram_mensaje, telegram_publicar, telegram_puede_publicar, x_publicar, x_quien_soy
+from .publicar import ErrorPublicacion, claves_x, x_borrar, telegram_album, telegram_borrar, telegram_foto, telegram_bajar, telegram_chats, telegram_novedades, telegram_mensaje, telegram_publicar, telegram_puede_publicar, x_publicar, x_quien_soy
 from .texto import (
     anio_actual, armar_llamado, enlaces_extra, faltantes, faltantes_promo, fuente_limpia, idea_de_imagen, normalizar_post, normalizar_promo,
     numeros_inventados, promesas, promo_telegram, promo_x, texto_revisable, texto_revisable_promo,
@@ -162,7 +162,7 @@ class Corrida:
                 for otro in self.tambien_en:
                     # Si el canal ya salió, una falla acá solo se avisa: reintentar duplicaría el canal.
                     try:
-                        telegram_publicar(self.token, otro, jpg, para_telegram)
+                        registro.setdefault("telegram_otros", {})[otro] = telegram_publicar(self.token, otro, jpg, para_telegram)
                     except ErrorPublicacion as error:
                         self.fallas += 1
                         self.avisar(f"tg_otro_{otro}", f"Salió en el canal pero no en {otro}: {error}")
@@ -201,7 +201,11 @@ class Corrida:
         reales = {normalizar(fuente_limpia(f)): fuente_limpia(f) for f in g.fuentes}
         correccion = ""
         for _ in range(2):
-            crudo = ia.redactar(self.cerebro, g, correccion, marca)
+            hoy = self.ahora.astimezone(zona(self.cfg)).strftime("%d/%m/%Y")
+            crudo = ia.redactar(self.cerebro, g, correccion, marca, hoy)
+            if isinstance(crudo, dict) and verdadero(crudo.get("vieja")):
+                log.info("  descartada por vieja (evento o hecho que ya pasó): %s", g.principal.titulo[:90])
+                return None
             post = normalizar_post(crudo, g.categoria, g.principal.fuente)
             dicha = normalizar(post["fuente"])
             if dicha in reales:
@@ -789,6 +793,49 @@ class Corrida:
                     except ErrorPublicacion:
                         pass
 
+    def tal_vez_borrar_publicadas(self) -> None:
+        """Borra una sola vez las noticias ya publicadas cuyo titular tenga alguna palabra de 'borrar_publicadas'
+        (ajustes): el mensaje del canal de Telegram, sus copias en los grupos (si se guardaron) y el post de X."""
+        palabras = [str(x).strip().lower() for x in (self.cfg.get("borrar_publicadas") or []) if str(x).strip()]
+        if not (self.real and palabras):
+            return
+        hechos = self.estado.datos.setdefault("publicadas_borradas", [])
+        for p in self.estado.datos.get("publicadas", []):
+            texto = " ".join([str(p.get("titular", ""))] + [str(t) for t in (p.get("titulos_originales") or [])]).lower()
+            if not any(w in texto for w in palabras):
+                continue
+            clave = f"{p.get('telegram')}-{p.get('x')}"
+            if clave in hechos:
+                continue
+            borrado = []
+            if p.get("telegram") and self.token:
+                try:
+                    if telegram_borrar(self.token, self.destino, p["telegram"]):
+                        borrado.append("el canal de Telegram")
+                except ErrorPublicacion as error:
+                    self.avisar(f"tg_borrar_{p['telegram']}", f"No pude borrar el mensaje de Telegram: {error}")
+                for lugar, mid in (p.get("telegram_otros") or {}).items():
+                    try:
+                        if mid and telegram_borrar(self.token, lugar, mid):
+                            borrado.append(f"el grupo {lugar}")
+                    except ErrorPublicacion:
+                        pass
+            if p.get("x") and self.claves_x:
+                try:
+                    if x_borrar(self.claves_x, str(p["x"])):
+                        borrado.append("X")
+                except ErrorPublicacion as error:
+                    self.avisar(f"x_borrar_{p['x']}", f"No pude borrar el post de X: {error}")
+            hechos.append(clave)
+            self.estado.guardar()
+            if self.token and self.chat_prueba:
+                faltan = "" if p.get("telegram_otros") else "\n\nEn los grupos donde también salió (como Comunidad Inversores) no tengo guardado el número del mensaje: borralo vos desde ahí."
+                try:
+                    telegram_mensaje(self.token, self.chat_prueba,
+                                     f"🗑️ Borré la noticia «{str(p.get('titular', ''))[:90]}» de: {', '.join(borrado) or 'ningún lado (ya no estaba)'}.{faltan}")
+                except ErrorPublicacion:
+                    pass
+
     def muestra_campana(self) -> bool:
         """Prueba: manda a tu chat privado cómo saldría cada variante de la campaña (Telegram, X e historias)."""
         c = self.cfg.get("campana_video") or {}
@@ -900,6 +947,7 @@ class Corrida:
                 self.estado.guardar()
                 return self.cerrar(1 if salio else 0)
             self.tal_vez_borrar_x()          # posts de X que Eze pidió borrar (lista "borrar_x" en ajustes)
+            self.tal_vez_borrar_publicadas() # noticias ya publicadas que Eze pidió borrar (lista "borrar_publicadas")
             self.tal_vez_grok()              # no publica nada: busca temas del día y te manda los virales
             self.tal_vez_carrusel()          # Instagram: arma y publica el carrusel del día (y te avisa)
             self.tal_vez_numeros_ig()        # Instagram: lee cómo le fue a cada carrusel y los domingos te manda el ranking

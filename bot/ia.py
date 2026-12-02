@@ -224,6 +224,7 @@ NO es noticia de impacto (no la elijas):
 - Guías, explicadores y notas de servicio (cobros, jubilaciones, trámites, cotizaciones de rutina).
 - Promociones y lanzamientos menores de otras marcas (los de las MARCAS CON FOCO sí valen), notas patrocinadas, reseñas, comparativas y rumores sin confirmar.
 - Notas sobre eventos, conferencias, lanzamientos o anuncios que YA PASARON hace más de una semana, aunque la nota sea de hoy (ej. "X fue sponsor del evento Y" cuando el evento ya se hizo, resúmenes, crónicas, "así fue"). Solo vale lo que pasó en las últimas 24-48 horas o lo que va a pasar. Si dudás de cuándo pasó, descartala.
+- También: mirá la "Fecha y hora" de arriba. No elijas anuncios de eventos, conferencias, patrocinios, lanzamientos o plazos que, según esa fecha, YA PASARON (ej.: "X será sponsor de la conferencia Y" cuando la conferencia ya se hizo), ni notas que cuentan como nuevo algo que pasó hace semanas o meses. Si el titular no deja claro cuándo es el evento y suena a anuncio de algo futuro, no lo elijas.
 - Lo que repite algo que YA PUBLICAMOS (lista abajo), salvo que traiga una novedad importante. OJO: que algo que anticipamos SE CONCRETE es una novedad, no una repetición (publicamos "prepara la salida del CEO" y ahora "renunció el CEO" → SÍ va, con impacto alto). Lo mismo si una caída o suba sigue y llega a un nivel nuevo.
 
 Si dos candidatos cuentan LA MISMA noticia (aunque uno esté en inglés y otro en español, o sean de medios distintos), elegí uno solo: el que traiga más detalle.
@@ -337,12 +338,13 @@ Respondé ÚNICAMENTE con JSON válido, sin texto extra:
  "fotos": ["3 búsquedas EN INGLÉS para encontrar una FOTO REAL en Wikimedia Commons, de la más precisa a la más general. Primero la persona, institución, empresa o lugar protagonista (ej.: Jerome Powell, Federal Reserve building, Strait of Hormuz). Si la protagonista es una empresa, un exchange, un broker o una criptomoneda, la PRIMERA búsqueda es su logo (ej.: Binance logo, Nvidia logo, Bitcoin logo). La última puede ser un objeto o escena real (ej.: oil tanker ship)."],
  "escena": "la escena para la imagen de la noticia, en español: los lugares, objetos y símbolos que la cuentan (ej.: el Capitolio de Illinois al atardecer, la bandera del estado, monedas doradas de bitcoin y ethereum, un martillo de juez y un gráfico en rojo de fondo). Sin personas reales, sin logos de marcas y sin texto. Máx. 220 caracteres",
  "para_la_marca": "solo si arriba dice MARCA CON FOCO; si no, \\"\\". Cómo le cae la noticia a ESA marca: buena (un producto o función nueva, una campaña, una promoción, un logro, un récord, una licencia obtenida, una expansión), mala (hackeo, multa, demanda, investigación, arresto, caída del servicio, retiros frenados, cierre, salida de un país, despidos, quejas, pérdida de licencia) o neutra (todo lo demás, o si la marca aparece de pasada). Ante la duda, neutra",
+ "vieja": "true o false. true si el texto anuncia algo que, según la FECHA DE HOY, ya pasó (un evento, conferencia, patrocinio, lanzamiento o plazo con fecha anterior a hoy), o si cuenta como nuevo un hecho de hace más de una semana. Ante la duda sobre un evento sin fecha clara, true",
  "llamado": "true o false. Solo puede ser true si \\"para_la_marca\\" es buena y tiene sentido invitar a registrarse; en cualquier otro caso, false"
 }"""
 
 
-def redactar(cerebro: Cerebro, g: Grupo, correccion: str = "", marca_con_foco: str = "") -> dict:
-    usuario = f"CATEGORÍA: {g.categoria}\nMEDIOS: {', '.join(g.fuentes[:5])}\n"
+def redactar(cerebro: Cerebro, g: Grupo, correccion: str = "", marca_con_foco: str = "", hoy: str = "") -> dict:
+    usuario = (f"FECHA DE HOY: {hoy}\n" if hoy else "") + f"CATEGORÍA: {g.categoria}\nMEDIOS: {', '.join(g.fuentes[:5])}\n"
     if marca_con_foco:
         usuario += f"MARCA CON FOCO: {marca_con_foco}\n"
     usuario += f"\nTEXTO ORIGINAL:\n{g.texto_fuente()}"

@@ -132,6 +132,17 @@ def telegram_publicar(token: str, destino: str, jpg: bytes | None, texto_html: s
         raise
 
 
+def telegram_borrar(token: str, destino: str, mensaje_id: int) -> bool:
+    """Borra un mensaje propio del bot. True si quedó borrado (o ya no existía)."""
+    try:
+        _telegram(token, "deleteMessage", {"chat_id": separar_destino(destino)["chat_id"], "message_id": int(mensaje_id)})
+        return True
+    except ErrorPublicacion as error:
+        if "not found" in str(error).lower() or "can't be deleted" in str(error).lower():
+            return "not found" in str(error).lower()
+        raise
+
+
 def telegram_puede_publicar(token: str, destino: str) -> str:
     """Comprueba, sin publicar nada, que el bot esté en ese canal o grupo y pueda escribir.
     Devuelve una línea para mostrarle al dueño."""

@@ -73,6 +73,7 @@ def corrida(monkeypatch, tmp_path, red):
         c.cfg["campana_video"]["activa"] = False      # la campaña del video, solo en sus pruebas
         c.cfg.setdefault("videos_youtube", {})["activa"] = False   # videos nuevos de YouTube, solo en sus pruebas
         c.cfg["borrar_x"] = []                        # borrados de X, solo en sus pruebas
+        c.cfg["borrar_publicadas"] = []               # borrados de noticias, solo en sus pruebas
         c.cfg["campanas_extra"] = []                  # las otras campañas (WEEX), solo en su prueba
         c.cfg["alarma_precios"] = {"activa": False}   # la alarma de precio, solo en su prueba
         c.cfg["grok"]["modo"] = "auto"                 # las pruebas de Grok parten de "Grok primero" (en ajustes.yaml hoy está en "gratis")
@@ -2535,3 +2536,28 @@ def test_borrar_x_una_sola_vez(corrida, red, tmp_path, monkeypatch):
     c.tal_vez_borrar_x()
     c.tal_vez_borrar_x()
     assert llamados == ["123"]
+
+
+def test_noticia_vieja_se_descarta_al_redactar(corrida, red, monkeypatch):
+    c = corrida()
+    from bot.filtro import Grupo
+    monkeypatch.setattr(main.ia, "redactar", lambda *a, **k: {"titular": "Exness sponsor de LABITCONF 2026", "vieja": True})
+    g = Grupo(_n("Exness se suma como main sponsor a LABITCONF 2026", "tokenpost", minutos=30))
+    g.categoria = "BROKERS"
+    assert c.redactar(g) is None
+
+
+def test_borrar_publicadas_una_sola_vez(corrida, red, monkeypatch):
+    c = corrida()
+    c.cfg["borrar_publicadas"] = ["labitconf"]
+    c.claves_x = {"X_API_KEY": "a"}
+    c.estado.datos["publicadas"] = [
+        {"titular": "Exness se suma como main sponsor a LABITCONF 2026", "telegram": 55, "x": "999", "fecha": AHORA.isoformat()},
+        {"titular": "Bitcoin sube", "telegram": 56, "x": "1000", "fecha": AHORA.isoformat()},
+    ]
+    tg, xs = [], []
+    monkeypatch.setattr(main, "telegram_borrar", lambda token, destino, mid: tg.append(mid) or True)
+    monkeypatch.setattr(main, "x_borrar", lambda claves, pid: xs.append(pid) or True)
+    c.tal_vez_borrar_publicadas()
+    c.tal_vez_borrar_publicadas()
+    assert tg == [55] and xs == ["999"]
