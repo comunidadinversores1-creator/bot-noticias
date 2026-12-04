@@ -2561,3 +2561,22 @@ def test_borrar_publicadas_una_sola_vez(corrida, red, monkeypatch):
     c.tal_vez_borrar_publicadas()
     c.tal_vez_borrar_publicadas()
     assert tg == [55] and xs == ["999"]
+
+
+def test_indicador_en_un_reel_recibe_la_guia_de_ciclo(corrida, red, tmp_path, monkeypatch):
+    from bot import instagram
+    _sin_la_fed(red)
+    monkeypatch.setenv("IG_TOKEN_EZEBAGNATO", "IGAAx")
+    hecho = {"dm": [], "resp": []}
+    monkeypatch.setattr(instagram, "quien_soy", lambda t: {"user_id": "1", "username": "ezebagnato"})
+    monkeypatch.setattr(instagram, "publicaciones_recientes", lambda t: [{"id": "reel1", "timestamp": "2026-10-20T10:00:00+0000"}])
+    monkeypatch.setattr(instagram, "comentarios", lambda t, m: [
+        {"id": "k1", "text": "Indicador 🙏", "username": "ana"}, {"id": "k2", "text": "buenísimo", "username": "juan"}] if m == "reel1" else [])
+    monkeypatch.setattr(instagram, "mensaje_privado", lambda t, yo, c, texto: hecho["dm"].append((c, texto)))
+    monkeypatch.setattr(instagram, "responder_comentario", lambda t, c, texto: hecho["resp"].append((c, texto)) or "r1")
+    monkeypatch.setattr(instagram, "renovar", lambda c, m: False)
+    c = corrida(imagen="ninguna", ahora=_hora(9, 40))
+    c.cfg["instagram"] = {"carruseles": False, "guias_en_todo": True, "alias_guias": {"INDICADOR": "CICLO"},
+                          "guias": {"CICLO": {"link": "https://x.y/atlas", "mensaje": "Acá está: {link}"}}}
+    assert c.correr() == 0
+    assert hecho["dm"] == [("k1", "Acá está: https://x.y/atlas")]

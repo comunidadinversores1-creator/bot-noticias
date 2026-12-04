@@ -1543,6 +1543,11 @@ instagram:
     "2026-11-18": weex-3-sin-miedo
     "2026-11-21": weex-4-pasos
     "2026-11-24": weex-5-ultimos-dias
+  # También en reels y posts de los últimos 7 días (no solo en los carruseles del bot).
+  guias_en_todo: true
+  # Otras palabras que mandan una guía que ya existe: quien comenta INDICADOR recibe la de CICLO.
+  alias_guias:
+    INDICADOR: CICLO
   # Guías que se mandan por DM a quien comenta la palabra del carrusel (la palabra va en mayúsculas).
   guias:
     CICLO:

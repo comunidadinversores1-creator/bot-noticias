@@ -2637,7 +2637,7 @@ class Corrida:
                     recientes.append(h)
             except (KeyError, ValueError):
                 continue
-        if not recientes:
+        if not recientes and not (self.cfg.get("instagram") or {}).get("guias_en_todo"):
             return
         try:
             yo = instagram.quien_soy(t)
@@ -2646,21 +2646,43 @@ class Corrida:
             return
         hechos = set(g.get("respondidos") or [])
         pendientes_a_mano, enviados = [], 0
-        for h in recientes:
-            palabra = ig_plan.sin_tildes(str(h.get("palabra") or "")).upper()
-            guia = guias.get(palabra)
-            if not guia:
+        # Palabras extra que mandan una guía existente (ej. INDICADOR → la guía de CICLO), en cualquier publicación.
+        alias = {ig_plan.sin_tildes(str(k)).upper(): ig_plan.sin_tildes(str(v)).upper()
+                 for k, v in ((self.cfg.get("instagram") or {}).get("alias_guias") or {}).items()}
+        todas = {**{k: k for k in guias}, **{k: v for k, v in alias.items() if v in guias}}
+        revisar = [(h["media_id"], [ig_plan.sin_tildes(str(h.get("palabra") or "")).upper()]) for h in recientes]
+        if (self.cfg.get("instagram") or {}).get("guias_en_todo"):
+            vistos = {m for m, _ in revisar}
+            try:
+                for m in instagram.publicaciones_recientes(t):
+                    try:
+                        fecha = datetime.fromisoformat(str(m.get("timestamp", "")).replace("+0000", "+00:00"))
+                    except ValueError:
+                        continue
+                    if m["id"] not in vistos and (self.ahora - fecha).days <= 7:
+                        revisar.append((m["id"], list(todas)))
+            except instagram.ErrorInstagram as error:
+                log.warning("Instagram: no pude leer las publicaciones: %s", error)
+        log.info("Instagram comentarios: reviso %d publicaciones", len(revisar))
+        for media_id, palabras in revisar:
+            palabras = [w for w in palabras if w in todas]
+            if not palabras:
                 continue
             try:
-                lista = instagram.comentarios(t, h["media_id"])
+                lista = instagram.comentarios(t, media_id)
             except instagram.ErrorInstagram as error:
                 log.warning("Instagram: no pude leer comentarios: %s", error)
                 continue
+            log.info("Instagram comentarios: publicación %s · %d comentarios · %d con palabra", media_id, len(lista),
+                     sum(1 for c in lista if any(re.search(rf"\b{re.escape(w)}\b", ig_plan.sin_tildes(str(c.get("text") or "")).upper()) for w in palabras)))
             for c in lista:
                 if c["id"] in hechos or c.get("username") == yo.get("username") or enviados >= 25:
                     continue
-                if not re.search(rf"\b{re.escape(palabra)}\b", ig_plan.sin_tildes(str(c.get("text") or "")).upper()):
+                texto_c = ig_plan.sin_tildes(str(c.get("text") or "")).upper()
+                palabra = next((w for w in palabras if re.search(rf"\b{re.escape(w)}\b", texto_c)), None)
+                if not palabra:
                     continue
+                guia = guias[todas[palabra]]
                 hechos.add(c["id"])
                 texto_dm = str(guia.get("mensaje") or "¡Hola! Acá tenés la guía 👇\n\n{link}").format(link=guia.get("link", ""))
                 try:

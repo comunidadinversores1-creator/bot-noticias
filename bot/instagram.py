@@ -181,6 +181,13 @@ def comentarios(token: str, media_id: str) -> list[dict]:
     return [c for c in (datos.get("data") or []) if isinstance(c, dict)]
 
 
+def publicaciones_recientes(token: str, limite: int = 25) -> list[dict]:
+    """Últimas publicaciones de la cuenta (reels, posts y carruseles), con su fecha."""
+    yo = quien_soy(token)["user_id"]
+    datos = _pedir("GET", f"{yo}/media", token, fields="id,timestamp,media_product_type", limit=str(limite))
+    return [m for m in (datos.get("data") or []) if isinstance(m, dict) and m.get("id")]
+
+
 def responder_comentario(token: str, comentario_id: str, texto: str) -> str:
     return _pedir("POST", f"{comentario_id}/replies", token, message=texto[:300])["id"]
 
