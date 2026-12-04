@@ -2651,6 +2651,7 @@ class Corrida:
                  for k, v in ((self.cfg.get("instagram") or {}).get("alias_guias") or {}).items()}
         todas = {**{k: k for k in guias}, **{k: v for k, v in alias.items() if v in guias}}
         revisar = [(h["media_id"], [ig_plan.sin_tildes(str(h.get("palabra") or "")).upper()]) for h in recientes]
+        cantidades: dict[str, int] = {}
         if (self.cfg.get("instagram") or {}).get("guias_en_todo"):
             vistos = {m for m, _ in revisar}
             try:
@@ -2661,9 +2662,11 @@ class Corrida:
                         continue
                     if m["id"] not in vistos and (self.ahora - fecha).days <= 7:
                         revisar.append((m["id"], list(todas)))
+                        cantidades[m["id"]] = int(m.get("comments_count") or 0)
             except instagram.ErrorInstagram as error:
                 log.warning("Instagram: no pude leer las publicaciones: %s", error)
         log.info("Instagram comentarios: reviso %d publicaciones", len(revisar))
+        sin_permiso: list[str] = []
         for media_id, palabras in revisar:
             palabras = [w for w in palabras if w in todas]
             if not palabras:
@@ -2673,6 +2676,8 @@ class Corrida:
             except instagram.ErrorInstagram as error:
                 log.warning("Instagram: no pude leer comentarios: %s", error)
                 continue
+            if not lista and cantidades.get(media_id, 0) > 0:
+                sin_permiso.append(media_id)
             log.info("Instagram comentarios: publicación %s · %d comentarios · %d con palabra", media_id, len(lista),
                      sum(1 for c in lista if any(re.search(rf"\b{re.escape(w)}\b", ig_plan.sin_tildes(str(c.get("text") or "")).upper()) for w in palabras)))
             for c in lista:
@@ -2699,6 +2704,12 @@ class Corrida:
                     log.warning("Instagram: no pude responder el comentario: %s", error)
         g["respondidos"] = list(hechos)[-2000:]
         self.estado.guardar()
+        if sin_permiso:
+            self.avisar("ig_sin_permiso_comentarios",
+                        f"Instagram dice que hay comentarios en {len(sin_permiso)} publicaciones de @ezebagnato, pero no me deja leerlos: "
+                        "a la llave le falta el permiso de comentarios (instagram_business_manage_comments). "
+                        "Hay que generar una llave nueva con ese permiso y con el de mensajes, y pegarla en GitHub (IG_TOKEN_EZEBAGNATO).",
+                        cada_horas=24)
         if pendientes_a_mano:
             self.avisar("ig_dm", "Instagram no me dejó mandar la guía por DM (seguramente falta que Meta apruebe la app). "
                         "Mandásela vos a: " + ", ".join("@" + u for u in pendientes_a_mano[:30])
