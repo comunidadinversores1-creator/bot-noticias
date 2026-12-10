@@ -1,0 +1,57 @@
+{
+ "cuenta": "ezebagnato",
+ "usuario": "@ezebagnato",
+ "estilo": "caricatura",
+ "palabra": "COPY",
+ "laminas": [
+  {
+   "tipo": "portada",
+   "etiqueta": "Últimos días",
+   "titulo": "La promo de copy trading termina el *22/12*",
+   "bajada": "Lo que te llevás si entrás ahora, en un minuto.",
+   "logo": "weex",
+   "sponsor": "weex",
+   "escena": "a ringing red alarm clock next to a pile of gold coins, no text, no numbers"
+  },
+  {
+   "tipo": "paso",
+   "titulo": "El *resumen*",
+   "texto": "Tu primer copy trade te da 10 USDT de prueba. Si depositás y copiás más, hasta 100 USDT.",
+   "pose": "festejo",
+   "objeto": "usdt"
+  },
+  {
+   "tipo": "paso",
+   "titulo": "Cómo *entrar*",
+   "texto": "Link de mi perfil, registrate en la promo, elegí un trader y copialo. Así de simple.",
+   "pose": "celular",
+   "logo": "weex"
+  },
+  {
+   "tipo": "paso",
+   "titulo": "Cómo *elegir* bien",
+   "texto": "Mirá cuánto tiempo lleva operando, su peor caída y cuánta gente lo copia.",
+   "pose": "lupa"
+  },
+  {
+   "tipo": "paso",
+   "titulo": "Lo que *no* cuenta",
+   "texto": "Pares Coin-M, pares de stablecoins, operaciones sin comisión y lo que operes con cupones.",
+   "pose": "escudo"
+  },
+  {
+   "tipo": "paso",
+   "titulo": "Mi *postura*",
+   "texto": "El copy trading también pierde. Empezá con poco y nunca con dinero que necesites.",
+   "escena": "a clipboard checklist with three big green check marks and blank lines, lying flat, no hands, no text"
+  },
+  {
+   "tipo": "paso",
+   "titulo": "¿*Entrás*?",
+   "texto": "Contame en los comentarios si ya copiaste a alguien.",
+   "pose": "saludo"
+  }
+ ],
+ "texto_post": "⏰ Últimos días: la promo de copy trading de WEEX termina el 22/12\n\n✅ Tu primer copy trade: 10 USDT de prueba\n✅ Si depositás y copiás más: hasta 100 USDT\n\n🧠 Antes de copiar, mirá el historial del trader y su peor caída.\n\n💬 Comentá COPY y te mando el link por DM. También está en el link de mi perfil.\n\n⚠️ Promo de WEEX con condiciones propias. El copy trading también puede perder: operar futuros implica riesgo de perder tu capital.",
+ "tema": "WEEX copy trading: últimos días"
+}

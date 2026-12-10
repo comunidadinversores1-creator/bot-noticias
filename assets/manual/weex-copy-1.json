@@ -1,0 +1,58 @@
+{
+ "cuenta": "ezebagnato",
+ "usuario": "@ezebagnato",
+ "estilo": "caricatura",
+ "palabra": "COPY",
+ "laminas": [
+  {
+   "tipo": "portada",
+   "etiqueta": "Nueva promo",
+   "titulo": "Copiá a un trader y llevate *10 USDT*",
+   "bajada": "Promo de copy trading de WEEX para mi comunidad. Hasta el 22 de diciembre.",
+   "logo": "weex",
+   "sponsor": "weex",
+   "escena": "a big shiny golden coin being copied by a photocopier machine that prints identical gold coins, no text"
+  },
+  {
+   "tipo": "paso",
+   "titulo": "¿Qué es el *copy trading*?",
+   "texto": "Elegís un trader y cada operación que abre se abre también en tu cuenta, con el monto que vos decidas.",
+   "pose": "pensando",
+   "objeto": "grafico"
+  },
+  {
+   "tipo": "paso",
+   "titulo": "Paso 1: el *link*",
+   "texto": "Entrá a la promo desde el link de mi perfil y registrate. Solo cuenta si entrás por ahí.",
+   "pose": "celular",
+   "logo": "weex"
+  },
+  {
+   "tipo": "paso",
+   "titulo": "Paso 2: elegí un *trader*",
+   "texto": "Mirá su historial, cuánto ganó y, sobre todo, cuánto perdió en sus peores rachas.",
+   "pose": "lupa"
+  },
+  {
+   "tipo": "paso",
+   "titulo": "Paso 3: *copialo*",
+   "texto": "Con tu primer copy trade en la promo te llevás 10 USDT en fondos de prueba.",
+   "pose": "festejo",
+   "objeto": "usdt"
+  },
+  {
+   "tipo": "paso",
+   "titulo": "Ojo con el *riesgo*",
+   "texto": "Copiar no garantiza ganar: si el trader pierde, vos también. Poné solo lo que puedas perder.",
+   "escena": "a balance scale with a gold coin on one plate and a red warning triangle on the other plate, no text"
+  },
+  {
+   "tipo": "paso",
+   "titulo": "¿Lo *probarías*?",
+   "texto": "¿Ya usaste copy trading alguna vez? Contame en los comentarios.",
+   "pose": "saludo"
+  }
+ ],
+ "texto_post": "🤖 Copiá a un trader y llevate 10 USDT: la nueva promo de WEEX para mi comunidad (hasta el 22/12)\n\n1️⃣ Entrá a la promo con mi link y registrate\n2️⃣ Elegí un trader de WEEX y copialo\n3️⃣ Con tu primer copy trade te llevás 10 USDT de prueba\n\nY si depositás y copiás más, hasta 100 USDT.\n\n💬 Comentá COPY y te mando el link por DM. También está en el link de mi perfil.\n\n⚠️ Promo de WEEX con condiciones propias. El copy trading también puede perder: operar futuros implica riesgo de perder tu capital.",
+ "tema": "WEEX copy trading: qué es y cómo ganar 10 USDT"
+}

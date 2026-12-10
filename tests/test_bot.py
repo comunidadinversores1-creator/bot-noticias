@@ -2316,13 +2316,13 @@ def test_campana_weex_sale_una_vez_por_dia(corrida, red, tmp_path):
     from bot.util import cargar_ajustes as _c
     _sin_la_fed(red)
     weex = _c()["campanas_extra"][0]
-    c = corrida(ahora=datetime(2026, 11, 13, 19, 15, tzinfo=timezone.utc))
+    c = corrida(ahora=datetime(2026, 12, 11, 19, 15, tzinfo=timezone.utc))
     c.cfg["campanas_extra"] = [weex]
     assert c.correr() == 0
     todo = " ".join(m.get("caption", "") for m in red.telegram_fotos) + " ".join(m.get("text", "") for m in red.telegram_mensajes)
-    assert "WEEX" in todo and "weex.com/events/promo/eze-exclusive" in todo
-    assert "http" not in red.x_posts[0]["text"] and "Link en mi perfil" in red.x_posts[0]["text"]
-    c2 = corrida(ahora=datetime(2026, 11, 14, 1, 30, tzinfo=timezone.utc))
+    assert "WEEX" in todo and "weex.com/events/promo/copy-eze-1" in todo
+    assert "http" not in red.x_posts[0]["text"] and "link en mi perfil" in red.x_posts[0]["text"].lower()
+    c2 = corrida(ahora=datetime(2026, 12, 12, 1, 30, tzinfo=timezone.utc))
     c2.cfg["campanas_extra"] = [weex]
     assert c2.tal_vez_campana_video(weex) is False               # ya salió hoy
 

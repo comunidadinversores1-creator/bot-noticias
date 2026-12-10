@@ -1,0 +1,64 @@
+{
+ "cuenta": "ezebagnato",
+ "usuario": "@ezebagnato",
+ "estilo": "caricatura",
+ "palabra": "COPY",
+ "laminas": [
+  {
+   "tipo": "portada",
+   "etiqueta": "Pozo de 50.000 USDT",
+   "titulo": "¿Cuánto te *llevás* copiando?",
+   "bajada": "La tabla completa de la promo de copy trading de WEEX, nivel por nivel.",
+   "logo": "weex",
+   "sponsor": "weex",
+   "escena": "a staircase made of stacked gold coins going up in four steps, a green arrow pointing up next to it, no text"
+  },
+  {
+   "tipo": "paso",
+   "titulo": "Nivel 1: *10 USDT*",
+   "texto": "Depositás 100 USDT y copiás 10.000 USDT de volumen. O hacés tu primer copy trade si sos nuevo.",
+   "pose": "festejo",
+   "objeto": "usdt"
+  },
+  {
+   "tipo": "paso",
+   "titulo": "Nivel 2: *30 USDT*",
+   "texto": "Depositás 300 USDT y llegás a 50.000 USDT de volumen copiado.",
+   "pose": "dinero"
+  },
+  {
+   "tipo": "paso",
+   "titulo": "Nivel 3: *50 USDT*",
+   "texto": "Depositás 500 USDT y llegás a 100.000 USDT de volumen copiado.",
+   "pose": "lupa",
+   "objeto": "grafico"
+  },
+  {
+   "tipo": "paso",
+   "titulo": "Nivel 4: *100 USDT*",
+   "texto": "Depositás 1.000 USDT y llegás a 500.000 USDT de volumen copiado.",
+   "pose": "festejo"
+  },
+  {
+   "tipo": "paso",
+   "titulo": "La letra *chica*",
+   "texto": "Te dan el nivel más alto que alcances. Los fondos de prueba cubren la mitad de cada pérdida y valen 7 días.",
+   "pose": "escudo",
+   "objeto": "candado"
+  },
+  {
+   "tipo": "paso",
+   "titulo": "Por orden de *llegada*",
+   "texto": "El pozo es de 50.000 USDT. Cuando se reparte, se termina.",
+   "escena": "an hourglass with the sand almost run out next to a small pile of gold coins, no text"
+  },
+  {
+   "tipo": "paso",
+   "titulo": "¿Qué nivel *buscás*?",
+   "texto": "Contame en los comentarios: ¿1, 2, 3 o 4?",
+   "pose": "saludo"
+  }
+ ],
+ "texto_post": "💰 ¿Cuánto te llevás en la promo de copy trading de WEEX? (hasta el 22/12)\n\n✅ 100 USDT + 10.000 copiado → 10 USDT\n✅ 300 USDT + 50.000 → 30 USDT\n✅ 500 USDT + 100.000 → 50 USDT\n✅ 1.000 USDT + 500.000 → 100 USDT\n\nPozo de 50.000 USDT, por orden de llegada.\n\n💬 Comentá COPY y te mando el link por DM. También está en el link de mi perfil.\n\n⚠️ Promo de WEEX con condiciones propias. El copy trading también puede perder: operar futuros implica riesgo de perder tu capital.",
+ "tema": "WEEX copy trading: la tabla de premios"
+}

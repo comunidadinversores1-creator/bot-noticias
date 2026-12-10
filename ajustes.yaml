@@ -649,6 +649,95 @@ videos_youtube:
 
 campanas_extra:
   - activa: true
+    id: weex-copy-eze
+    cada_dias: 1
+    desde: "16:00"
+    vence: "2026-12-22"             # promo "Deposit and copy to win" de WEEX: del 8 al 22/12
+    historias:
+      - {imagen: assets/promos/weex-copy-h1.jpg, titulo: "Copiá a un trader y llevate 10 USDT"}
+      - {imagen: assets/promos/weex-copy-h2.jpg, titulo: "Cuánto te llevás"}
+      - {imagen: assets/promos/weex-copy-h3.jpg, titulo: "Que un trader opere por vos"}
+      - {imagen: assets/promos/weex-copy-h4.jpg, titulo: "Pozo de 50.000 USDT"}
+    variantes:
+      - imagen: assets/promos/weex-copy-1.jpg
+        texto: |
+          🎁 NUEVA PROMO DE WEEX PARA MI COMUNIDAD: COPIÁ A UN TRADER Y LLEVATE 10 USDT
+
+          Hasta el 22 de diciembre, si entrás con mi link:
+
+          1️⃣ Te registrás en la promo
+          2️⃣ Elegís un trader de WEEX y lo copiás
+          3️⃣ Con tu primer copy trade te llevás 10 USDT de prueba
+
+          📈 Y si depositás y copiás más, subís de nivel:
+          ✅ 100 USDT + 10.000 de volumen copiado → 10 USDT
+          ✅ 300 USDT + 50.000 → 30 USDT
+          ✅ 500 USDT + 100.000 → 50 USDT
+          ✅ 1.000 USDT + 500.000 → 100 USDT
+
+          ⏳ El pozo total es de 50.000 USDT y se reparte por orden de llegada.
+
+          👉 [Entrá a la promo acá](https://www.weex.com/events/promo/copy-eze-1?qrType=activity&vipCode=lc7p)
+
+          ⚠️ Promo de WEEX con condiciones propias (solo usuarios que entran por este link). El copy trading también puede perder: operar futuros con apalancamiento implica riesgo de perder tu capital.
+        texto_x: |
+          🎁 nueva promo de WEEX para mi comunidad:
+
+          copiá a un trader y con tu primer copy trade te llevás 10 USDT de prueba. si depositás y copiás más, hasta 100 USDT.
+
+          ⏳ pozo de 50.000 USDT, hasta el 22/12.
+          👉 link en mi perfil
+      - imagen: assets/promos/weex-copy-3.jpg
+        texto: |
+          🤖 ¿QUÉ ES EL COPY TRADING? (y cómo llevarte 10 USDT probándolo)
+
+          Es dejar que un trader opere por vos: elegís a quién copiar y cada operación que abre se abre también en tu cuenta, con el monto que vos decidas.
+
+          📌 En WEEX, con mi link, hasta el 22/12:
+          1️⃣ Te registrás en la promo
+          2️⃣ Elegís un trader y lo copiás
+          3️⃣ Tu primer copy trade te da 10 USDT de prueba
+
+          🧠 Antes de copiar, mirá el historial del trader, cuánto perdió en sus peores rachas y no pongas más dinero del que puedas perder.
+
+          👉 [Entrá a la promo acá](https://www.weex.com/events/promo/copy-eze-1?qrType=activity&vipCode=lc7p)
+
+          ⚠️ Promo de WEEX con condiciones propias (solo usuarios que entran por este link). El copy trading también puede perder: operar futuros con apalancamiento implica riesgo de perder tu capital.
+        texto_x: |
+          🤖 ¿qué es el copy trading?
+
+          elegís un trader y cada operación que abre se abre en tu cuenta, con el monto que vos decidas.
+
+          en WEEX, con mi link, tu primer copy trade te da 10 USDT de prueba (hasta el 22/12).
+          👉 link en mi perfil
+      - imagen: assets/promos/weex-copy-2.jpg
+        texto: |
+          💰 CUÁNTO TE LLEVÁS EN LA PROMO DE COPY TRADING DE WEEX
+
+          Depósito neto + volumen copiado → fondo de prueba:
+          ✅ 100 USDT + 10.000 USDT → 10 USDT
+          ✅ 300 USDT + 50.000 USDT → 30 USDT
+          ✅ 500 USDT + 100.000 USDT → 50 USDT
+          ✅ 1.000 USDT + 500.000 USDT → 100 USDT
+
+          📌 Te dan el premio del nivel más alto que alcances (no se suman).
+          📌 Los fondos de prueba cubren el 50% de cada pérdida y valen 7 días.
+          ⏳ Pozo de 50.000 USDT, por orden de llegada. Termina el 22/12.
+
+          👉 [Entrá a la promo acá](https://www.weex.com/events/promo/copy-eze-1?qrType=activity&vipCode=lc7p)
+
+          ⚠️ Promo de WEEX con condiciones propias (solo usuarios que entran por este link). El copy trading también puede perder: operar futuros con apalancamiento implica riesgo de perder tu capital.
+        texto_x: |
+          💰 promo de copy trading de WEEX, lo que te llevás:
+
+          100 USDT + 10.000 copiado → 10 USDT
+          300 + 50.000 → 30
+          500 + 100.000 → 50
+          1.000 + 500.000 → 100
+
+          ⏳ hasta el 22/12, pozo de 50.000 USDT.
+          👉 link en mi perfil
+  - activa: false                   # 10/12: terminó el 26/11
     id: weex-eze-exclusive
     cada_dias: 1
     desde: "16:00"                # a la tarde: 2 horas antes del carrusel (18:00), separada de las otras promos
@@ -1543,6 +1632,9 @@ instagram:
     "2026-11-18": weex-3-sin-miedo
     "2026-11-21": weex-4-pasos
     "2026-11-24": weex-5-ultimos-dias
+    "2026-12-11": weex-copy-1        # promo copy trading WEEX (8 al 22/12), todos con "Comentá COPY"
+    "2026-12-15": weex-copy-2
+    "2026-12-19": weex-copy-3
   # También en reels y posts de los últimos 7 días (no solo en los carruseles del bot).
   guias_en_todo: true
   # Otras palabras que mandan una guía que ya existe: quien comenta INDICADOR recibe la de CICLO.
@@ -1550,6 +1642,11 @@ instagram:
     INDICADOR: CICLO
   # Guías que se mandan por DM a quien comenta la palabra del carrusel (la palabra va en mayúsculas).
   guias:
+    COPY:
+      link: "https://www.weex.com/events/promo/copy-eze-1?qrType=activity&vipCode=lc7p"
+      mensaje: "¡Hola! 🤖 Acá tenés la promo de copy trading de WEEX para mi comunidad (hasta el 22/12):\n\n👉 {link}\n\nEntrá por ESE link y registrate en la promo.\n\n✅ Tu primer copy trade: 10 USDT de prueba\n✅ Si depositás y copiás más: hasta 100 USDT (100 USDT + 10.000 de volumen → 10; 1.000 USDT + 500.000 → 100)\n\nPozo de 50.000 USDT por orden de llegada. El copy trading también puede perder: operar futuros implica riesgo de perder tu capital."
+      respuesta: "¡Listo! Te mandé el link por DM 📩"
+      respuesta_sin_dm: "¡Gracias! En un rato te mando el link por DM 📩"
     CICLO:
       link: "https://drive.google.com/file/d/1QnPW3beHG7iZR0F-4WNn6jRNJuVW1d8e/view?usp=sharing"
       mensaje: "¡Hola! 📊 Acá tenés mi indicador BTC Cycle Atlas Pro, para ver dónde empiezan y terminan los ciclos alcistas y bajistas de Bitcoin:\n\n1️⃣ Registrate en WEEX con mi link: https://www.weex.com/es-ES/register?vipCode=comuni20\n2️⃣ Descargá el indicador: {link}\n▶️ Cómo lo uso, en este video: https://youtu.be/5PvXxbE5pg8\n\nAdemás, con mi link de WEEX te devuelvo el 20% de tus comisiones al operar futuros.\n\nEl indicador es una guía basada en ciclos pasados, no una promesa. Operar futuros implica riesgo de perder tu capital."
