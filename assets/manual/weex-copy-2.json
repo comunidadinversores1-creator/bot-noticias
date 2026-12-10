@@ -9,7 +9,6 @@
    "etiqueta": "Pozo de 50.000 USDT",
    "titulo": "¿Cuánto te *llevás* copiando?",
    "bajada": "La tabla completa de la promo de copy trading de WEEX, nivel por nivel.",
-   "logo": "weex",
    "sponsor": "weex",
    "escena": "a staircase made of stacked gold coins going up in four steps, a green arrow pointing up next to it, no text"
   },
@@ -60,5 +59,8 @@
   }
  ],
  "texto_post": "💰 ¿Cuánto te llevás en la promo de copy trading de WEEX? (hasta el 22/12)\n\n✅ 100 USDT + 10.000 copiado → 10 USDT\n✅ 300 USDT + 50.000 → 30 USDT\n✅ 500 USDT + 100.000 → 50 USDT\n✅ 1.000 USDT + 500.000 → 100 USDT\n\nPozo de 50.000 USDT, por orden de llegada.\n\n💬 Comentá COPY y te mando el link por DM. También está en el link de mi perfil.\n\n⚠️ Promo de WEEX con condiciones propias. El copy trading también puede perder: operar futuros implica riesgo de perder tu capital.",
- "tema": "WEEX copy trading: la tabla de premios"
+ "tema": "WEEX copy trading: la tabla de premios",
+ "rehacer": [
+  1
+ ]
 }

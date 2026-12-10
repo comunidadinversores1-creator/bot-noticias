@@ -9,7 +9,6 @@
    "etiqueta": "Últimos días",
    "titulo": "La promo de copy trading termina el *22/12*",
    "bajada": "Lo que te llevás si entrás ahora, en un minuto.",
-   "logo": "weex",
    "sponsor": "weex",
    "escena": "a ringing red alarm clock next to a pile of gold coins, no text, no numbers"
   },
@@ -53,5 +52,8 @@
   }
  ],
  "texto_post": "⏰ Últimos días: la promo de copy trading de WEEX termina el 22/12\n\n✅ Tu primer copy trade: 10 USDT de prueba\n✅ Si depositás y copiás más: hasta 100 USDT\n\n🧠 Antes de copiar, mirá el historial del trader y su peor caída.\n\n💬 Comentá COPY y te mando el link por DM. También está en el link de mi perfil.\n\n⚠️ Promo de WEEX con condiciones propias. El copy trading también puede perder: operar futuros implica riesgo de perder tu capital.",
- "tema": "WEEX copy trading: últimos días"
+ "tema": "WEEX copy trading: últimos días",
+ "rehacer": [
+  1
+ ]
 }
