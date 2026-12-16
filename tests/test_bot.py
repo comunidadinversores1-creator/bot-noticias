@@ -2640,3 +2640,19 @@ def test_telegram_suma_link_de_exness_solo_si_habla_de_exness(corrida):
     assert out.index(link) < out.index("📲")
     assert c.con_exness(out) == out                      # no lo duplica
     assert c.con_exness("Bitcoin sube hoy") == "Bitcoin sube hoy"
+
+
+def test_dm_con_palabra_de_guia_recibe_la_guia_y_no_se_repite(corrida, monkeypatch):
+    from bot import instagram
+    c = corrida()
+    monkeypatch.setattr(instagram, "llave", lambda cuenta, mem: "T")
+    monkeypatch.setattr(instagram, "quien_soy", lambda t: {"user_id": "YO"})
+    monkeypatch.setattr(instagram, "mensajes_recibidos", lambda t, yo, limite=25: [
+        {"id": "m1", "de": "u1", "texto": "Hola, INDICADOR por favor", "fecha": ""},
+        {"id": "m2", "de": "u2", "texto": "gracias!", "fecha": ""}])
+    enviados = []
+    monkeypatch.setattr(instagram, "responder_dm", lambda t, yo, a, texto: enviados.append((a, texto)))
+    c.tal_vez_dms_ig()
+    assert len(enviados) == 1 and enviados[0][0] == "u1" and "vipCode=comuni20" in enviados[0][1]
+    c.tal_vez_dms_ig()
+    assert len(enviados) == 1                            # el mismo mensaje no se contesta dos veces

@@ -235,6 +235,32 @@ def mensaje_privado(token: str, yo: str, comentario_id: str, texto: str) -> None
         raise ErrorInstagram(f"no me dejó mandar el DM: {e.get('message') or r.status_code}")
 
 
+def mensajes_recibidos(token: str, yo: str, limite: int = 25) -> list[dict]:
+    """Último mensaje que cada persona le escribió a la cuenta (DM): [{id, de, texto, fecha}]. Ignora los propios."""
+    datos = _pedir("GET", "me/conversations", token, platform="instagram", limit=str(limite),
+                   fields="messages.limit(1){id,message,from,created_time}")
+    salida = []
+    for conv in datos.get("data") or []:
+        for m in ((conv.get("messages") or {}).get("data") or [])[:1]:
+            de = str((m.get("from") or {}).get("id") or "")
+            if m.get("id") and de and de != str(yo) and m.get("message"):
+                salida.append({"id": m["id"], "de": de, "texto": str(m["message"]), "fecha": m.get("created_time", "")})
+    return salida
+
+
+def responder_dm(token: str, yo: str, destinatario: str, texto: str) -> None:
+    """Contesta un mensaje directo (se puede hasta 24 horas después de que la persona escribió)."""
+    try:
+        r = requests.post(f"{API}/{yo}/messages", params={"access_token": token}, timeout=60,
+                          json={"recipient": {"id": destinatario}, "message": {"text": texto[:1000]}})
+        cuerpo = r.json()
+    except (requests.RequestException, ValueError) as error:
+        raise ErrorInstagram(f"Instagram no respondió ({type(error).__name__}).")
+    if r.status_code != 200 or "error" in cuerpo:
+        e = cuerpo.get("error") or {}
+        raise ErrorInstagram(f"no me dejó contestar el DM: {e.get('message') or r.status_code}")
+
+
 def numeros(token: str, media_id: str) -> dict:
     """Me gusta, comentarios, guardados, compartidos y alcance de una publicación."""
     datos = _pedir("GET", f"{media_id}/insights", token, metric="reach,likes,comments,saved,shares,total_interactions")

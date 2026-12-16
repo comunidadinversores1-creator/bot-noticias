@@ -971,6 +971,7 @@ class Corrida:
             self.tal_vez_grok()              # no publica nada: busca temas del día y te manda los virales
             self.tal_vez_carrusel()          # Instagram: arma y publica el carrusel del día (y te avisa)
             self.tal_vez_numeros_ig()        # Instagram: lee cómo le fue a cada carrusel y los domingos te manda el ranking
+            self.tal_vez_dms_ig()            # Instagram: a quien le escribe la palabra por DM le manda la guía
             self.tal_vez_comentarios_ig()    # Instagram: a quien comenta la palabra le responde y le manda la guía por DM
             self.tal_vez_historias()         # Instagram: agenda, avisos de datos y promos en historias de @ezebagnato
             self.tal_vez_carrusel_semanal()  # Instagram: los domingos, el resumen de la semana en @comunidad_inversores_ok
@@ -2749,6 +2750,44 @@ class Corrida:
             self.avisar("ig_dm", "Instagram no me dejó mandar la guía por DM (seguramente falta que Meta apruebe la app). "
                         "Mandásela vos a: " + ", ".join("@" + u for u in pendientes_a_mano[:30])
                         + f"\n\nLink: {next(iter(guias.values())).get('link', '')}", cada_horas=3)
+
+    def tal_vez_dms_ig(self) -> None:
+        """Quien le escribe por DM una palabra de guía (INDICADOR, BOT, COPY…) recibe esa guía, igual que si comentara."""
+        if not self.real:
+            return
+        g = self.estado.datos["ig"]
+        cfg = self.cfg.get("instagram") or {}
+        guias = {ig_plan.sin_tildes(k).upper(): v for k, v in (cfg.get("guias") or {}).items()}
+        t = instagram.llave("ezebagnato", g)
+        if not (guias and t):
+            return
+        alias = {ig_plan.sin_tildes(str(k)).upper(): ig_plan.sin_tildes(str(v)).upper() for k, v in (cfg.get("alias_guias") or {}).items()}
+        todas = {**{k: k for k in guias}, **{k: v for k, v in alias.items() if v in guias}}
+        try:
+            yo = instagram.quien_soy(t)["user_id"]
+            mensajes = instagram.mensajes_recibidos(t, yo)
+        except instagram.ErrorInstagram as error:
+            log.warning("Instagram DMs: %s", error)
+            return
+        hechos = set(g.get("dms_respondidos") or [])
+        enviados = 0
+        for m in mensajes:
+            if m["id"] in hechos or enviados >= 25:
+                continue
+            texto = ig_plan.sin_tildes(m["texto"]).upper()
+            palabra = next((w for w in todas if re.search(rf"\b{re.escape(w)}\b", texto)), None)
+            if not palabra:
+                continue
+            hechos.add(m["id"])
+            guia = guias[todas[palabra]]
+            cuerpo = str(guia.get("mensaje") or "¡Hola! Acá tenés la guía 👇\n\n{link}").format(link=guia.get("link", ""))
+            try:
+                instagram.responder_dm(t, yo, m["de"], cuerpo)
+                enviados += 1
+            except instagram.ErrorInstagram as error:
+                log.warning("Instagram: no pude contestar el DM: %s", error)
+        g["dms_respondidos"] = list(hechos)[-2000:]
+        self.estado.guardar()
 
     def mandar_ranking_ig(self) -> None:
         con = [h for h in (self.estado.datos["ig"].get("historial") or []) if h.get("numeros")]
