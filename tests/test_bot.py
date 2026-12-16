@@ -2611,3 +2611,32 @@ def test_campana_exness_solo_historias_sin_telegram_ni_x(corrida, red, monkeypat
     assert subidas == ["ezebagnato", "comunidad"] and not red.x_posts and not red.telegram_fotos
     assert c.tal_vez_campana_video(ex) is False                  # ya salió hoy
     assert c.estado.datos["campanas"]["exness-historias"]["vuelta"] == 1
+
+
+def test_llave_nueva_de_github_le_gana_a_la_guardada_si_esa_ya_no_sirve(monkeypatch):
+    """16/12: Instagram rechazó la llave renovada de @ezebagnato; pegar una nueva en GitHub tiene que alcanzar."""
+    from bot import instagram
+    monkeypatch.setenv("IG_TOKEN_EZEBAGNATO", "NUEVA")
+    mem = {"llaves": {"ezebagnato": {"renovada": 1, "cifrada": instagram.cifrar("VIEJA")}}}
+    def quien(token):
+        if token == "VIEJA":
+            raise instagram.ErrorInstagram("Instagram rechazó la llave (venció o la borraron). Hay que generar una nueva en Meta y pegarla en GitHub.")
+        return {"username": "ezebagnato"}
+    monkeypatch.setattr(instagram, "quien_soy", quien)
+    assert instagram.reconciliar("ezebagnato", mem, ahora=10_000) is True
+    assert instagram.llave("ezebagnato", mem) == "NUEVA" and mem["llaves"]["ezebagnato"]["renovada"] == 0
+    assert instagram.reconciliar("ezebagnato", mem, ahora=10_100) is False          # no se mira de nuevo en la misma hora
+    mem2 = {"llaves": {"ezebagnato": {"renovada": 1, "cifrada": instagram.cifrar("VIEJA2")}}}
+    monkeypatch.setattr(instagram, "quien_soy", lambda t: {"ok": 1})                # la guardada anda: no se toca
+    assert instagram.reconciliar("ezebagnato", mem2, ahora=10_000) is False and instagram.llave("ezebagnato", mem2) == "VIEJA2"
+
+
+def test_telegram_suma_link_de_exness_solo_si_habla_de_exness(corrida):
+    c = corrida()
+    link = c.cfg["socios"]["exness"]["enlace"]
+    texto = "📚 Se puede operar sin MT5 con Exness Terminal.\n\n📲 <a href=\"https://x.y\">Seguime</a>"
+    out = c.con_exness(texto)
+    assert link in out and "VIP gratis" in out
+    assert out.index(link) < out.index("📲")
+    assert c.con_exness(out) == out                      # no lo duplica
+    assert c.con_exness("Bitcoin sube hoy") == "Bitcoin sube hoy"

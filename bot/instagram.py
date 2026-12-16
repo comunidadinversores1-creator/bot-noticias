@@ -72,6 +72,36 @@ def disponibles(memoria: dict) -> list[str]:
     return [c for c in CUENTAS if llave(c, memoria)]
 
 
+def reconciliar(cuenta: str, memoria: dict, ahora: float | None = None) -> bool:
+    """La llave renovada que guarda el bot le gana a la de GitHub. Si Instagram la rechaza (código 190) pero la de GitHub
+    (la que se pegó a mano, nueva) sí sirve, se queda con la de GitHub: así alcanza con pegar una llave nueva en GitHub.
+    Se mira como mucho 1 vez por hora y por cuenta."""
+    ahora = ahora or time.time()
+    g = (memoria.get("llaves") or {}).get(cuenta)
+    secreta = (os.environ.get(CUENTAS[cuenta]) or "").strip()
+    if not g or not g.get("cifrada") or not secreta:
+        return False
+    if ahora - float(g.get("revisada", 0) or 0) < 3600:
+        return False
+    g["revisada"] = ahora
+    guardada = descifrar(g["cifrada"])
+    if not guardada or guardada == secreta:
+        return False
+    try:
+        quien_soy(guardada)
+        return False                                    # la renovada anda: no se toca
+    except ErrorInstagram as error:
+        if "rechazó la llave" not in str(error):
+            return False
+    try:
+        quien_soy(secreta)
+    except ErrorInstagram:
+        return False
+    g["cifrada"], g["renovada"] = cifrar(secreta), 0     # renovada=0: se renueva (60 días más) en la próxima vuelta
+    log.warning("Instagram (%s): la llave guardada ya no servía; uso la nueva de GitHub.", cuenta)
+    return True
+
+
 def renovar(cuenta: str, memoria: dict, ahora: float | None = None) -> bool:
     """Cada ~20 días pide una llave nueva (duran 60). Si falla, sigue con la que hay."""
     ahora = ahora or time.time()

@@ -158,11 +158,11 @@ class Corrida:
         errores: list[ErrorPublicacion] = []
         if "telegram" in self.canales:
             try:
-                registro["telegram"] = telegram_publicar(self.token, self.destino, jpg, para_telegram)
+                registro["telegram"] = telegram_publicar(self.token, self.destino, jpg, self.con_exness(para_telegram))
                 for otro in self.tambien_en:
                     # Si el canal ya salió, una falla acá solo se avisa: reintentar duplicaría el canal.
                     try:
-                        registro.setdefault("telegram_otros", {})[otro] = telegram_publicar(self.token, otro, jpg, para_telegram)
+                        registro.setdefault("telegram_otros", {})[otro] = telegram_publicar(self.token, otro, jpg, self.con_exness(para_telegram))
                     except ErrorPublicacion as error:
                         self.fallas += 1
                         self.avisar(f"tg_otro_{otro}", f"Salió en el canal pero no en {otro}: {error}")
@@ -389,6 +389,20 @@ class Corrida:
             telegram_mensaje(self.token, self.chat_prueba, mensaje, html=True)
         except ErrorPublicacion as error:
             log.warning("  no pude mandar la noticia para citar: %s", error)
+
+    def con_exness(self, tg_html: str) -> str:
+        """Si el texto de Telegram habla de Exness y todavía no trae tu link, lo suma (antes del pie de redes)
+        con el aviso del VIP gratis. Solo para Telegram: en X no van links."""
+        socio = self.cfg["socios"].get("exness") or {}
+        enlace = str(socio.get("enlace") or "").strip()
+        if not enlace.startswith("http") or "exness" not in tg_html.lower() or enlace in tg_html:
+            return tg_html
+        linea = (f'👉 <a href="{html.escape(enlace, quote=True)}">Abrí tu cuenta de Exness con mi link</a>'
+                 " y tenés el VIP gratis")
+        corte = tg_html.rfind("\n\n📲 ")
+        if corte > 0:
+            return tg_html[:corte] + "\n\n" + linea + tg_html[corte:]
+        return tg_html + "\n\n" + linea
 
     def redes(self) -> dict | None:
         """El link a todas tus redes que va al pie de cada noticia ('redes' en 'marca')."""
@@ -1362,7 +1376,7 @@ class Corrida:
         if "telegram" in self.canales:
             for i, lugar in enumerate([self.destino, *self.tambien_en]):
                 try:
-                    resultado = telegram_publicar(self.token, lugar, None, tg_html)
+                    resultado = telegram_publicar(self.token, lugar, None, self.con_exness(tg_html))
                     id_tg = id_tg if i else resultado
                 except ErrorPublicacion as error:
                     self.fallas += 1
@@ -1454,7 +1468,7 @@ class Corrida:
             cuerpo = "🗓 <b>" + html.escape(hilo[0].split("\n")[0], quote=False) + "</b>\n\n" + "\n\n".join(html.escape(x, quote=False) for x in hilo[1:])
             for i, lugar in enumerate([self.destino, *self.tambien_en]):
                 try:
-                    telegram_publicar(self.token, lugar, None, cuerpo)
+                    telegram_publicar(self.token, lugar, None, self.con_exness(cuerpo))
                 except ErrorPublicacion as error:
                     self.fallas += 1
                     self.avisar(error.clave, str(error))
@@ -2358,6 +2372,10 @@ class Corrida:
         g = self.estado.datos["ig"]
         if not instagram.disponibles(g):
             return
+        if self.real:
+            for cuenta in instagram.CUENTAS:                 # si pegaron una llave nueva en GitHub y la guardada ya no sirve, usa la nueva
+                if instagram.reconciliar(cuenta, g):
+                    self.estado.guardar()
         local = self.ahora.astimezone(zona(self.cfg))
         hoy = local.date().isoformat()
         if g.get("numeros_dia") != hoy:
@@ -2981,7 +2999,7 @@ class Corrida:
                 cuerpo += f'\n\n📲 <a href="{html.escape(r["enlace"], quote=True)}">{html.escape(r["texto"], quote=False)}</a>'
             for i, lugar in enumerate([self.destino, *self.tambien_en]):
                 try:
-                    resultado = telegram_publicar(self.token, lugar, None, cuerpo)
+                    resultado = telegram_publicar(self.token, lugar, None, self.con_exness(cuerpo))
                     id_telegram = id_telegram if i else resultado
                 except ErrorPublicacion as error:
                     self.fallas += 1
