@@ -616,7 +616,10 @@ class Corrida:
             log.warning("YouTube: no pude leer el canal: %s", error)
         hoy = self.ahora.astimezone(zona(self.cfg)).date()
         activas = []
+        pausados = {str(x) for x in (c.get("pausados") or [])}
         for camp in mem.get("campanas") or []:
+            if camp.get("id") in pausados:                # Eze pidió que ese video no salga más
+                continue
             vence = self.vence_video(c, camp)
             if hoy <= vence:
                 activas.append(camp)

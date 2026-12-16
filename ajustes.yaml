@@ -161,8 +161,8 @@ x_charla:
       datos: "Eze usa Exness. A quien se registra con su link le devuelve el 20% de cashback de lo que paga en comisiones y le da acceso a sus herramientas y bots. Exness tiene su propia plataforma simple (Exness Terminal)."
       respuesta: "yo uso Exness, y a los que se registran con mi link les devuelvo el 20% de cashback y les doy acceso a mis herramientas y bots.\n\ntoda la info y el registro, en el link de mi perfil 👆 operar con apalancamiento implica riesgo."
     - producto: "el bot Reversión Z: un bot gratis que opera solo en MetaTrader 5 con Exness"
-      datos: "Reversión Z es el bot de Eze: opera solo AUD/CAD y EUR/AUD en MetaTrader 5 con una cuenta de Exness y la licencia es gratis. Track record del primer mes de señales en vivo (16/09 al 16/10/2026, cuenta demo): 35 señales cerradas, 27 sin pérdida (22 ganadas y 5 en cero), +4,9% sobre la cuenta y máxima caída de 2,8%. Eze lo probó 30 días en una cuenta real con USD 100 y terminó 8% abajo; mostró los resultados, buenos o malos, en YouTube. Resultados pasados no garantizan resultados futuros."
-      respuesta: "por eso armé Reversión Z, un bot que opera solo en MetaTrader 5. lo probé 30 días con USD 100 reales: terminó 8% abajo y mostré todos los números, salgan como salgan.\n\nla licencia es gratis: video, licencia y registro en el link de mi perfil 👆 operar con apalancamiento implica riesgo."
+      datos: "Reversión Z es el bot de Eze: opera solo AUD/CAD y EUR/AUD en MetaTrader 5 con una cuenta de Exness y la licencia es gratis. Track record del primer mes de señales en vivo (16/09 al 16/10/2026, cuenta demo): 35 señales cerradas, 27 sin pérdida (22 ganadas y 5 en cero), +4,9% sobre la cuenta y máxima caída de 2,8%. Eze lo está probando en una cuenta real con USD 100: tras 30 días iba 8% abajo (resultado parcial, la prueba sigue en curso) y muestra los resultados, buenos o malos, en YouTube. Resultados pasados no garantizan resultados futuros."
+      respuesta: "por eso armé Reversión Z, un bot que opera solo en MetaTrader 5. lo estoy probando con USD 100 reales: tras 30 días va 8% abajo (resultado parcial, la prueba sigue en curso) y muestro todos los números, salgan como salgan.\n\nla licencia es gratis: video, licencia y registro en el link de mi perfil 👆 operar con apalancamiento implica riesgo."
 
 # ------------------------------------------------------------
 #  ENSEÑANZA: 3 por día, en Telegram (canal y tema del grupo) y en X.
@@ -178,7 +178,7 @@ ensenanza:
     - {pregunta: "¿Qué es el swap en trading y cómo te afecta?", datos: "El swap es un costo (o a veces un pago) por dejar una operación abierta de un día para el otro. En operaciones de varios días puede comerse parte del resultado. Exness ofrece operar sin swap en muchos instrumentos, según la cuenta y las condiciones de cada cliente: hay que revisarlo en la plataforma. Cerrá con este renglón aparte: 👉 Toda la info y el registro, en el link de mi perfil."}
     - {pregunta: "¿Qué es el cashback en trading?", datos: "Es la devolución de una parte de lo que pagás en comisiones al operar. Eze les devuelve el 20% de cashback a quienes abren su cuenta de Exness con su link, y además les da acceso a sus herramientas y bots. Cerrá con este renglón aparte: 👉 Toda la info y el registro, en el link de mi perfil."}
     - {pregunta: "¿Qué broker usar si recién empezás en trading?", datos: "Hay que mirar que esté regulado, que tenga costos claros (spread y comisiones), una plataforma fácil y retiros rápidos. Eze usa Exness: tiene una plataforma propia simple (Exness Terminal) y a quienes se registran con su link les devuelve el 20% de cashback y les da acceso a sus herramientas y bots. Ningún broker elimina el riesgo de perder dinero. Cerrá con este renglón aparte: 👉 Toda la info y el registro, en el link de mi perfil."}
-    - {pregunta: "¿Qué es un bot que opera solo en MetaTrader 5?", datos: "Es un programa (Expert Advisor) que abre y cierra operaciones solo, siguiendo reglas fijas, mientras MetaTrader 5 está abierto. Eze tiene uno, Reversión Z (opera AUD/CAD y EUR/AUD): la licencia es gratis con una cuenta de Exness. En su primer mes de señales (16/09 al 16/10/2026, cuenta demo) dio 35 señales, 27 sin pérdida, +4,9% sobre la cuenta y una máxima caída de 2,8%. Lo probó 30 días en una cuenta real con USD 100 y terminó 8% abajo; mostró todos los números en YouTube. Resultados pasados no garantizan resultados futuros. Cerrá con este renglón aparte: 👉 Toda la info y el registro, en el link de mi perfil."}
+    - {pregunta: "¿Qué es un bot que opera solo en MetaTrader 5?", datos: "Es un programa (Expert Advisor) que abre y cierra operaciones solo, siguiendo reglas fijas, mientras MetaTrader 5 está abierto. Eze tiene uno, Reversión Z (opera AUD/CAD y EUR/AUD): la licencia es gratis con una cuenta de Exness. En su primer mes de señales (16/09 al 16/10/2026, cuenta demo) dio 35 señales, 27 sin pérdida, +4,9% sobre la cuenta y una máxima caída de 2,8%. Lo está probando en una cuenta real con USD 100: tras 30 días iba 8% abajo (resultado parcial, la prueba sigue en curso) y muestra todos los números en YouTube. Resultados pasados no garantizan resultados futuros. Cerrá con este renglón aparte: 👉 Toda la info y el registro, en el link de mi perfil."}
     - "¿Qué es Bitcoin y cómo funciona?"
     - {pregunta: "¿Cómo se usa el trading con un clic en Exness Terminal?", datos: "Exness Terminal tiene One-Click Trading: permite abrir y cerrar operaciones de mercado con un solo clic, sin una ventana adicional de confirmación. Puede servir para scalping o para operar noticias, donde la velocidad importa. Operar con apalancamiento implica riesgo de perder el capital."}
     - "¿Qué es la blockchain, explicado fácil?"
@@ -494,7 +494,6 @@ videos_youtube:
   dias_campana: 10                       # cuántos días se promociona cada video (mínimo que pidió Eze)
   cada_dias: 1
   cada_dias_video:                       # (16/12) Eze: que no se repitan tanto; cada video con su propio ritmo
-    W_2fZJmF7T8: 3                       # análisis de Bitcoin en 55.000: salía todos los días (8 veces en una semana) -> ahora 1 cada 3 días
     UGXrODOljvs: 2                       # el último video (computación cuántica): 1 cada 2 días
     SzjUx9g4AGk: 2                       # prueba del bot Reversión Z: 1 cada 2 días en Telegram y X
   desde: "10:00"                         # no sale antes de esta hora (hora Argentina)
@@ -502,18 +501,19 @@ videos_youtube:
   ctas_historia:
     - "Video nuevo en YouTube · link en el perfil ↑"
     - "Mirá el video completo · link en el perfil ↑"
+  pausados:                              # videos que NO se promocionan más (16/12, Eze: el de Bitcoin en 55.000 no sale más)
+    - W_2fZJmF7T8
   extender:                              # seguir promocionando después de los 10 días: id del video -> fecha
-    W_2fZJmF7T8: "2026-12-22"            # 2 veces más (19 y 22/12)
     SzjUx9g4AGk: "2026-12-31"            # Reversión Z (pidió 1 cada 2 días)
   estrenos:                              # hora de estreno escrita a mano: no se promociona antes (por si no se puede leer la página)
     SzjUx9g4AGk: "2026-11-28T11:00:00-03:00"
   textos:                                # textos escritos a mano (le ganan a los de la IA)
     SzjUx9g4AGk:                         # "Probé un BOT de trading 30 días con dinero real: perdí 8 %" (estreno 28/11 11 h); escritos desde los subtítulos
-      - titulo_historia: "Mi bot perdió 8 % en 30 días"
+      - titulo_historia: "Mi bot va 8 % abajo (resultado parcial)"
         texto: |
-          🤖 MI BOT PERDIÓ 8 % EN 30 DÍAS. TE MUESTRO POR QUÉ
+          🤖 MI BOT VA 8 % ABAJO A LOS 30 DÍAS. TE MUESTRO POR QUÉ
 
-          Hace 30 días prendí el bot Reversión Z en una cuenta real. Arrancamos con 10.000 créditos y hoy tenemos 9.178: perdimos 829, un 8,2 %.
+          Hace 30 días prendí el bot Reversión Z en una cuenta real. Arrancamos con 10.000 créditos y hoy tenemos 9.178: vamos 829 abajo, un 8,2 %. Es un resultado parcial: la prueba sigue en curso.
 
           No te lo voy a esconder. En el video te muestro los números reales, qué falló y qué vamos a hacer ahora.
 
@@ -530,7 +530,7 @@ videos_youtube:
 
           ⚠️ No es una recomendación de inversión. Operar con apalancamiento implica riesgo de perder tu capital.
         texto_x: |
-          Mi bot perdió 8 % en 30 días con dinero real.
+          Mi bot va 8 % abajo tras 30 días con dinero real (resultado parcial: la prueba sigue).
 
           Arrancamos con 10.000 créditos y hoy tenemos 9.178. No lo escondo: en el video te muestro los números, qué falló y qué vamos a hacer.
 
@@ -541,7 +541,7 @@ videos_youtube:
 
           El bot opera EUR/AUD y AUD/CAD y busca que el precio vuelva a su media de 200. En octubre y noviembre el dólar australiano se cayó tan fuerte que el precio nunca volvió a la media, y saltaron los stop loss.
 
-          Esos stop loss hicieron su trabajo: perdimos 8 %, mientras a mucha gente le liquidaron la cuenta.
+          Esos stop loss hicieron su trabajo: vamos 8 % abajo, mientras a mucha gente le liquidaron la cuenta.
 
           Te lo explico con los gráficos en el video 👇
 
@@ -562,7 +562,7 @@ videos_youtube:
 
           Opera EUR/AUD y AUD/CAD buscando que el precio vuelva a la media. El dólar australiano se cayó tan fuerte que nunca volvió y saltaron los stop loss.
 
-          Perdimos 8 %. A otros les liquidaron la cuenta.
+          Vamos 8 % abajo (resultado parcial). A otros les liquidaron la cuenta.
 
           El video y los links están en mi perfil.
       - titulo_historia: "Los 2 frenos de emergencia"
@@ -617,7 +617,7 @@ videos_youtube:
 
           ⚠️ No es una recomendación de inversión. Operar con apalancamiento implica riesgo de perder tu capital.
         texto_x: |
-          Mi bot perdió 8 % en 30 días. ¿Lo apago?
+          Mi bot va 8 % abajo tras 30 días (resultado parcial). ¿Lo apago?
 
           Le voy a dar 60 días más, con mi dinero adentro. Después vemos si mejora, si hay que cambiar algo o si lo frenamos.
 
@@ -966,7 +966,7 @@ promos:
       2️⃣ 20% de cashback: te devuelvo el 20% de lo que pagás en comisiones.
       3️⃣ Acceso a mis herramientas y bots para operar.
 
-      📊 Primer mes del bot en señales (16/09 al 16/10, cuenta demo): 35 señales, 27 sin pérdida, +4,9% sobre la cuenta y una caída máxima de 2,8%. Después lo probé 30 días con USD 100 reales: terminó 8% abajo y mostré todos los números, salgan como salgan (el video está en mi canal de YouTube).
+      📊 Primer mes del bot en señales (16/09 al 16/10, cuenta demo): 35 señales, 27 sin pérdida, +4,9% sobre la cuenta y una caída máxima de 2,8%. Ahora lo estoy probando con USD 100 reales: tras 30 días va 8% abajo (resultado parcial, la prueba sigue en curso) y muestro todos los números, salgan como salgan (el video está en mi canal de YouTube).
 
       👇 Cómo hacerlo, paso a paso:
       1️⃣ [Abrí tu cuenta de Exness con mi link](https://one.exnessonelink.com/a/ptf6lzlrc8)

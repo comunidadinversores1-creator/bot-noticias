@@ -6,24 +6,24 @@
  "laminas": [
   {
    "tipo": "portada",
-   "etiqueta": "Prueba real",
-   "titulo": "Mi bot perdió *8%* en 30 días",
-   "bajada": "Te muestro todo. Y cómo probarlo gratis.",
+   "etiqueta": "Prueba real en curso",
+   "titulo": "Mi bot va *8%* abajo",
+   "bajada": "Resultado parcial. Te muestro todo y cómo probarlo gratis.",
    "sponsor": "exness",
    "pose": "saludo",
    "objeto": "computadora"
   },
   {
    "tipo": "paso",
-   "titulo": "Qué *probé*",
-   "texto": "Reversión Z: un bot que opera solo en MetaTrader 5 con una cuenta de Exness. 30 días, cuenta real.",
+   "titulo": "Qué *pruebo*",
+   "texto": "Reversión Z: un bot que opera solo en MetaTrader 5 con una cuenta de Exness. Dinero real, y la prueba sigue en curso.",
    "pose": "celular",
    "objeto": "grafico"
   },
   {
    "tipo": "paso",
    "titulo": "El *resultado*",
-   "texto": "Terminó 8% abajo. No lo escondo: acá se muestran también las pérdidas.",
+   "texto": "Tras 30 días va 8% abajo. Es un resultado parcial: la prueba sigue y lo muestro todo, salga como salga.",
    "pose": "lupa",
    "objeto": "grafico"
   },
@@ -62,6 +62,6 @@
    "pose": "saludo"
   }
  ],
- "texto_post": "🤖 Probé un bot de trading 30 días con dinero real y perdí 8%: te muestro todo\n\nProbé Reversión Z, mi bot que opera solo en MetaTrader 5 con Exness. El resultado fue negativo y lo cuento tal cual, porque en esto la transparencia vale más que cualquier promesa.\n\n✅ La licencia del bot es GRATIS si abrís tu cuenta de Exness con mi link\n✅ Y te devuelvo el 20% de cashback en las comisiones que pagás al operar\n\n📌 Guardalo  💬 Comentá BOT y te mando por privado la licencia, el paso a paso y el link  🔔 Seguime\n👉 También está todo en el link de mi perfil.\n\n⚠️ Operar con apalancamiento implica riesgo de perder tu capital. Resultados pasados no garantizan resultados futuros.",
- "tema": "Reversión Z: probé un bot 30 días con dinero real y perdí 8%"
+ "texto_post": "🤖 Mi bot de trading va 8% abajo tras 30 días con dinero real (resultado parcial): te muestro todo\n\nEstoy probando Reversión Z, mi bot que opera solo en MetaTrader 5 con Exness. La prueba sigue en curso y por ahora el resultado parcial es negativo: lo cuento tal cual, porque en esto la transparencia vale más que cualquier promesa.\n\n✅ La licencia del bot es GRATIS si abrís tu cuenta de Exness con mi link\n✅ Y te devuelvo el 20% de cashback en las comisiones que pagás al operar\n\n📌 Guardalo  💬 Comentá BOT y te mando por privado la licencia, el paso a paso y el link  🔔 Seguime\n👉 También está todo en el link de mi perfil.\n\n⚠️ Operar con apalancamiento implica riesgo de perder tu capital. Resultados pasados no garantizan resultados futuros.",
+ "tema": "Reversión Z: prueba real en curso, va 8% abajo (resultado parcial)"
 }
