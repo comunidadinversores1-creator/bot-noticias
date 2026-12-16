@@ -15,12 +15,12 @@ RUEDA = [
     # Por ahora, solo el estilo negro y verde (el del carrusel de Bitcoin): los de papel y los de pantalla
     # partida con fotos de Eze quedan apagados (no le gustaron, oct-2026).
     # Desde nov-2026: estilo caricatura (fondo crema, letras gordas y el robot de Eze en una pose por lámina).
-    ("ensenanza", "caricatura"),
+    # 16/12: las enseñanzas genéricas (3 de 7) eran las que menos alcance tenían: ahora 1 de 6 y más de bots.
     ("errores", "caricatura"),
-    ("ensenanza", "caricatura"),
     ("bots", "caricatura"),
-    ("habitos", "caricatura"),
     ("ensenanza", "caricatura"),
+    ("habitos", "caricatura"),
+    ("bots", "caricatura"),
     ("mentalidad", "caricatura"),
 ]
 

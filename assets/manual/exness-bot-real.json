@@ -1,0 +1,67 @@
+{
+ "cuenta": "ezebagnato",
+ "usuario": "@ezebagnato",
+ "estilo": "caricatura",
+ "palabra": "BOT",
+ "laminas": [
+  {
+   "tipo": "portada",
+   "etiqueta": "Prueba real",
+   "titulo": "Mi bot perdió *8%* en 30 días",
+   "bajada": "Te muestro todo. Y cómo probarlo gratis.",
+   "sponsor": "exness",
+   "pose": "saludo",
+   "objeto": "computadora"
+  },
+  {
+   "tipo": "paso",
+   "titulo": "Qué *probé*",
+   "texto": "Reversión Z: un bot que opera solo en MetaTrader 5 con una cuenta de Exness. 30 días, cuenta real.",
+   "pose": "celular",
+   "objeto": "grafico"
+  },
+  {
+   "tipo": "paso",
+   "titulo": "El *resultado*",
+   "texto": "Terminó 8% abajo. No lo escondo: acá se muestran también las pérdidas.",
+   "pose": "lupa",
+   "objeto": "grafico"
+  },
+  {
+   "tipo": "paso",
+   "titulo": "Por qué te *sirve*",
+   "texto": "Un bot no es magia: tiene rachas malas. Por eso se prueba, con poco dinero y con frenos de riesgo.",
+   "pose": "pensando"
+  },
+  {
+   "tipo": "paso",
+   "titulo": "La licencia es *gratis*",
+   "texto": "Abrí tu cuenta de Exness con mi link y la licencia del bot es gratis.",
+   "pose": "festejo",
+   "sponsor": "exness",
+   "logo": "exness"
+  },
+  {
+   "tipo": "paso",
+   "titulo": "Y *20%* de vuelta",
+   "texto": "Con ese mismo link te devuelvo el 20% de las comisiones que pagás al operar.",
+   "pose": "celular",
+   "objeto": "usdt"
+  },
+  {
+   "tipo": "paso",
+   "titulo": "Sin *humo*",
+   "texto": "Operar con apalancamiento implica riesgo de perder tu capital. Probalo primero en demo.",
+   "pose": "escudo",
+   "objeto": "candado"
+  },
+  {
+   "tipo": "paso",
+   "titulo": "¿Lo *probás*?",
+   "texto": "Comentá BOT y te mando por privado la licencia, el paso a paso y el link para abrir tu cuenta.",
+   "pose": "saludo"
+  }
+ ],
+ "texto_post": "🤖 Probé un bot de trading 30 días con dinero real y perdí 8%: te muestro todo\n\nProbé Reversión Z, mi bot que opera solo en MetaTrader 5 con Exness. El resultado fue negativo y lo cuento tal cual, porque en esto la transparencia vale más que cualquier promesa.\n\n✅ La licencia del bot es GRATIS si abrís tu cuenta de Exness con mi link\n✅ Y te devuelvo el 20% de cashback en las comisiones que pagás al operar\n\n📌 Guardalo  💬 Comentá BOT y te mando por privado la licencia, el paso a paso y el link  🔔 Seguime\n👉 También está todo en el link de mi perfil.\n\n⚠️ Operar con apalancamiento implica riesgo de perder tu capital. Resultados pasados no garantizan resultados futuros.",
+ "tema": "Reversión Z: probé un bot 30 días con dinero real y perdí 8%"
+}

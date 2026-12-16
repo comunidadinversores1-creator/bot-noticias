@@ -161,8 +161,8 @@ x_charla:
       datos: "Eze usa Exness. A quien se registra con su link le devuelve el 20% de cashback de lo que paga en comisiones y le da acceso a sus herramientas y bots. Exness tiene su propia plataforma simple (Exness Terminal)."
       respuesta: "yo uso Exness, y a los que se registran con mi link les devuelvo el 20% de cashback y les doy acceso a mis herramientas y bots.\n\ntoda la info y el registro, en el link de mi perfil 👆 operar con apalancamiento implica riesgo."
     - producto: "el bot Reversión Z: un bot gratis que opera solo en MetaTrader 5 con Exness"
-      datos: "Reversión Z es el bot de Eze: opera solo AUD/CAD y EUR/AUD en MetaTrader 5 con una cuenta de Exness y la licencia es gratis. Track record del primer mes de señales en vivo (16/09 al 16/10/2026, cuenta demo): 35 señales cerradas, 27 sin pérdida (22 ganadas y 5 en cero), +4,9% sobre la cuenta y máxima caída de 2,8%. Ahora Eze lo prueba 30 días en una cuenta real con USD 100 y muestra los resultados, buenos o malos. Resultados pasados no garantizan resultados futuros."
-      respuesta: "por eso armé Reversión Z, un bot que opera solo en MetaTrader 5. lo estoy probando 30 días con USD 100 reales y muestro todo, salga como salga.\n\nla licencia es gratis: video, licencia y registro en el link de mi perfil 👆 operar con apalancamiento implica riesgo."
+      datos: "Reversión Z es el bot de Eze: opera solo AUD/CAD y EUR/AUD en MetaTrader 5 con una cuenta de Exness y la licencia es gratis. Track record del primer mes de señales en vivo (16/09 al 16/10/2026, cuenta demo): 35 señales cerradas, 27 sin pérdida (22 ganadas y 5 en cero), +4,9% sobre la cuenta y máxima caída de 2,8%. Eze lo probó 30 días en una cuenta real con USD 100 y terminó 8% abajo; mostró los resultados, buenos o malos, en YouTube. Resultados pasados no garantizan resultados futuros."
+      respuesta: "por eso armé Reversión Z, un bot que opera solo en MetaTrader 5. lo probé 30 días con USD 100 reales: terminó 8% abajo y mostré todos los números, salgan como salgan.\n\nla licencia es gratis: video, licencia y registro en el link de mi perfil 👆 operar con apalancamiento implica riesgo."
 
 # ------------------------------------------------------------
 #  ENSEÑANZA: 3 por día, en Telegram (canal y tema del grupo) y en X.
@@ -178,7 +178,7 @@ ensenanza:
     - {pregunta: "¿Qué es el swap en trading y cómo te afecta?", datos: "El swap es un costo (o a veces un pago) por dejar una operación abierta de un día para el otro. En operaciones de varios días puede comerse parte del resultado. Exness ofrece operar sin swap en muchos instrumentos, según la cuenta y las condiciones de cada cliente: hay que revisarlo en la plataforma. Cerrá con este renglón aparte: 👉 Toda la info y el registro, en el link de mi perfil."}
     - {pregunta: "¿Qué es el cashback en trading?", datos: "Es la devolución de una parte de lo que pagás en comisiones al operar. Eze les devuelve el 20% de cashback a quienes abren su cuenta de Exness con su link, y además les da acceso a sus herramientas y bots. Cerrá con este renglón aparte: 👉 Toda la info y el registro, en el link de mi perfil."}
     - {pregunta: "¿Qué broker usar si recién empezás en trading?", datos: "Hay que mirar que esté regulado, que tenga costos claros (spread y comisiones), una plataforma fácil y retiros rápidos. Eze usa Exness: tiene una plataforma propia simple (Exness Terminal) y a quienes se registran con su link les devuelve el 20% de cashback y les da acceso a sus herramientas y bots. Ningún broker elimina el riesgo de perder dinero. Cerrá con este renglón aparte: 👉 Toda la info y el registro, en el link de mi perfil."}
-    - {pregunta: "¿Qué es un bot que opera solo en MetaTrader 5?", datos: "Es un programa (Expert Advisor) que abre y cierra operaciones solo, siguiendo reglas fijas, mientras MetaTrader 5 está abierto. Eze tiene uno, Reversión Z (opera AUD/CAD y EUR/AUD): la licencia es gratis con una cuenta de Exness. En su primer mes de señales (16/09 al 16/10/2026, cuenta demo) dio 35 señales, 27 sin pérdida, +4,9% sobre la cuenta y una máxima caída de 2,8%. Ahora lo prueba 30 días en una cuenta real con USD 100. Resultados pasados no garantizan resultados futuros. Cerrá con este renglón aparte: 👉 Toda la info y el registro, en el link de mi perfil."}
+    - {pregunta: "¿Qué es un bot que opera solo en MetaTrader 5?", datos: "Es un programa (Expert Advisor) que abre y cierra operaciones solo, siguiendo reglas fijas, mientras MetaTrader 5 está abierto. Eze tiene uno, Reversión Z (opera AUD/CAD y EUR/AUD): la licencia es gratis con una cuenta de Exness. En su primer mes de señales (16/09 al 16/10/2026, cuenta demo) dio 35 señales, 27 sin pérdida, +4,9% sobre la cuenta y una máxima caída de 2,8%. Lo probó 30 días en una cuenta real con USD 100 y terminó 8% abajo; mostró todos los números en YouTube. Resultados pasados no garantizan resultados futuros. Cerrá con este renglón aparte: 👉 Toda la info y el registro, en el link de mi perfil."}
     - "¿Qué es Bitcoin y cómo funciona?"
     - {pregunta: "¿Cómo se usa el trading con un clic en Exness Terminal?", datos: "Exness Terminal tiene One-Click Trading: permite abrir y cerrar operaciones de mercado con un solo clic, sin una ventana adicional de confirmación. Puede servir para scalping o para operar noticias, donde la velocidad importa. Operar con apalancamiento implica riesgo de perder el capital."}
     - "¿Qué es la blockchain, explicado fácil?"
@@ -392,7 +392,7 @@ campana_video:
         ▶️ Mirá el tutorial completo acá:
         https://youtu.be/icTdEFD-d6c
 
-        💻 [Descargá la licencia del bot Reversión Z](https://drive.google.com/file/d/1H98WoqlU1LFoPUJyzsXI3E5X1prWVnc7/view?usp=sharing) y seguí los pasos del video para tenerlo operando en automático en tu cuenta de Exness.
+        💻 [Descargá la licencia del bot Reversión Z](https://drive.google.com/file/d/1mdZtc6ZotTGK1Nbq_EzihukabIY4FvEn/view?usp=sharing) y seguí los pasos del video para tenerlo operando en automático en tu cuenta de Exness.
 
         🎁 La licencia es GRATIS abriendo tu cuenta de Exness con mi link, y además te devuelvo el 20% de cashback en comisiones → [Registrate acá](https://one.exnessonelink.com/a/ptf6lzlrc8)
 
@@ -422,7 +422,7 @@ campana_video:
         ▶️ Mirá el video completo acá:
         https://youtu.be/icTdEFD-d6c
 
-        💻 [Descargá la licencia del bot Reversión Z](https://drive.google.com/file/d/1H98WoqlU1LFoPUJyzsXI3E5X1prWVnc7/view?usp=sharing) y seguí los pasos del video para tenerlo operando en automático en tu cuenta de Exness.
+        💻 [Descargá la licencia del bot Reversión Z](https://drive.google.com/file/d/1mdZtc6ZotTGK1Nbq_EzihukabIY4FvEn/view?usp=sharing) y seguí los pasos del video para tenerlo operando en automático en tu cuenta de Exness.
 
         🎁 La licencia es GRATIS abriendo tu cuenta de Exness con mi link, y además te devuelvo el 20% de cashback en comisiones → [Registrate acá](https://one.exnessonelink.com/a/ptf6lzlrc8)
 
@@ -455,7 +455,7 @@ campana_video:
         ▶️ Mirá el tutorial completo acá:
         https://youtu.be/icTdEFD-d6c
 
-        💻 [Descargá la licencia del bot Reversión Z](https://drive.google.com/file/d/1H98WoqlU1LFoPUJyzsXI3E5X1prWVnc7/view?usp=sharing) y seguí los pasos del video para tenerlo operando en automático en tu cuenta de Exness.
+        💻 [Descargá la licencia del bot Reversión Z](https://drive.google.com/file/d/1mdZtc6ZotTGK1Nbq_EzihukabIY4FvEn/view?usp=sharing) y seguí los pasos del video para tenerlo operando en automático en tu cuenta de Exness.
 
         🎁 La licencia es GRATIS abriendo tu cuenta de Exness con mi link, y además te devuelvo el 20% de cashback en comisiones → [Registrate acá](https://one.exnessonelink.com/a/ptf6lzlrc8)
 
@@ -966,11 +966,11 @@ promos:
       2️⃣ 20% de cashback: te devuelvo el 20% de lo que pagás en comisiones.
       3️⃣ Acceso a mis herramientas y bots para operar.
 
-      📊 Primer mes del bot en señales (16/09 al 16/10, cuenta demo): 35 señales, 27 sin pérdida, +4,9% sobre la cuenta y una caída máxima de 2,8%. Ahora lo estoy probando 30 días con USD 100 reales y muestro todo, salga como salga.
+      📊 Primer mes del bot en señales (16/09 al 16/10, cuenta demo): 35 señales, 27 sin pérdida, +4,9% sobre la cuenta y una caída máxima de 2,8%. Después lo probé 30 días con USD 100 reales: terminó 8% abajo y mostré todos los números, salgan como salgan (el video está en mi canal de YouTube).
 
       👇 Cómo hacerlo, paso a paso:
       1️⃣ [Abrí tu cuenta de Exness con mi link](https://one.exnessonelink.com/a/ptf6lzlrc8)
-      2️⃣ [Descargá la licencia del bot](https://drive.google.com/file/d/1H98WoqlU1LFoPUJyzsXI3E5X1prWVnc7/view?usp=sharing)
+      2️⃣ [Descargá la licencia del bot](https://drive.google.com/file/d/1mdZtc6ZotTGK1Nbq_EzihukabIY4FvEn/view?usp=sharing)
       3️⃣ [Seguí el video de instalación](https://youtu.be/icTdEFD-d6c)
 
       ⚠️ Operar con apalancamiento implica riesgo de perder tu capital. Resultados pasados no garantizan resultados futuros.
@@ -1639,6 +1639,7 @@ instagram:
     "2026-11-21": weex-4-pasos
     "2026-11-24": weex-5-ultimos-dias
     "2026-12-11": weex-copy-1        # promo copy trading WEEX (8 al 22/12), todos con "Comentá COPY"
+    "2026-12-16": exness-bot-real    # Exness: Reversión Z gratis + 20% cashback, con el resultado real (-8%), "Comentá BOT"
     "2026-12-15": weex-copy-2
     "2026-12-19": weex-copy-3
   # También en reels y posts de los últimos 7 días (no solo en los carruseles del bot).
@@ -1665,7 +1666,7 @@ instagram:
       respuesta_sin_dm: "¡Gracias! En un rato te mando el link por DM 📩"
     BOT:
       link: "https://linktr.ee/comunidadinversores"
-      mensaje: "¡Hola! 🤖 Acá tenés todo para usar mi bot Reversión Z:\n\n💻 Licencia gratis: https://drive.google.com/file/d/1H98WoqlU1LFoPUJyzsXI3E5X1prWVnc7/view?usp=sharing\n▶️ Video paso a paso: https://youtu.be/icTdEFD-d6c\n✅ Abrí tu cuenta de Exness con mi link: https://one.exnessonelink.com/a/ptf6lzlrc8\n\nY todo junto acá: {link}\n\nOperar con apalancamiento implica riesgo de perder tu capital."
+      mensaje: "¡Hola! 🤖 Acá tenés todo para usar mi bot Reversión Z:\n\n💻 Licencia gratis: https://drive.google.com/file/d/1mdZtc6ZotTGK1Nbq_EzihukabIY4FvEn/view?usp=sharing\n▶️ Video paso a paso: https://youtu.be/icTdEFD-d6c\n✅ Abrí tu cuenta de Exness con mi link: https://one.exnessonelink.com/a/ptf6lzlrc8\n\nY todo junto acá: {link}\n\nOperar con apalancamiento implica riesgo de perder tu capital."
       respuesta: "¡Listo! Te mandé todo por DM 📩"
       respuesta_sin_dm: "¡Gracias! En un rato te lo mando por DM 📩"
     BITCOIN:
