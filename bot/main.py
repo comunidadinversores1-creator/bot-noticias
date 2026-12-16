@@ -657,7 +657,8 @@ class Corrida:
                     (RAIZ / "salida").mkdir(exist_ok=True)
                     (RAIZ / ruta).write_bytes(foto)
             campana = {
-                "activa": True, "id": f"yt-{camp['id']}", "cada_dias": int(c.get("cada_dias", 1)),
+                "activa": True, "id": f"yt-{camp['id']}",
+                "cada_dias": int((c.get("cada_dias_video") or {}).get(camp["id"], c.get("cada_dias", 1))),   # cada video puede tener su propio ritmo
                 "desde": str(c.get("desde") or "10:00"), "vence": self.vence_video(c, camp).isoformat(),
                 "ctas_historia": c.get("ctas_historia") or ["Video nuevo en YouTube · link en el perfil ↑"],
                 # Textos escritos a mano en ajustes ("textos": id del video -> lista) reemplazan a los de la IA.
@@ -1299,6 +1300,17 @@ class Corrida:
             if fecha.astimezone(zona(self.cfg)).date() == hoy and p.get("tipo", "noticia") == "noticia" and en_silencio(self.cfg, fecha):
                 total += 1
         return total
+
+    def menos_usado(self, lista: list, formato: str, nombre, hechas: int = 0):
+        """Elige de la lista el tema que hace más que no sale (los que nunca salieron, primero, en el orden de la lista).
+        Antes se contaba cuántas charlas había en la memoria, pero la memoria guarda solo las últimas 200: al
+        borrarse las viejas el contador se frenaba y el mismo tema salía varios días seguidos (16/12)."""
+        ultimo: dict[str, int] = {}
+        for i, c in enumerate(self.estado.datos["charlas"]):
+            if isinstance(c, dict) and c.get("formato") == formato and c.get("tema"):
+                ultimo[str(c["tema"])] = i
+        orden = sorted(range(len(lista)), key=lambda k: (ultimo.get(nombre(lista[k]), -1), (k - hechas) % len(lista)))
+        return lista[orden[0]]
 
     def charla_toca(self, ensenanza: bool = False) -> bool:
         """¿Toca publicar una charla en X (o una enseñanza)? Una por cada horario ya pasado del día."""
@@ -2883,13 +2895,13 @@ class Corrida:
             lista = [t for t in ((self.cfg.get("ensenanza") or {}).get("temas") or []) if t]
             if not lista:
                 return False
-            elegido = lista[hechas % len(lista)]
+            elegido = self.menos_usado(lista, "ensenanza", lambda t: str(t.get("pregunta") if isinstance(t, dict) else t), hechas)
             tema = str(elegido.get("pregunta") if isinstance(elegido, dict) else elegido)
             datos = str(elegido.get("datos") or "") if isinstance(elegido, dict) else ""
         elif formato == "venta":
             lista = [p for p in (ch.get("ventas") or []) if isinstance(p, dict) and p.get("producto")]
             if lista:
-                elegido = lista[hechas % len(lista)]
+                elegido = self.menos_usado(lista, "venta", lambda t: str(t["producto"]), hechas)
                 tema, datos = str(elegido["producto"]), str(elegido.get("datos") or "")
             else:
                 formato = "pregunta"

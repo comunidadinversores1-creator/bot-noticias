@@ -493,12 +493,18 @@ videos_youtube:
   canal_id: UCrz3HSZDE2g9dR0Stp1KQag     # Ezequiel Bagnato | Comunidad Inversores
   dias_campana: 10                       # cuántos días se promociona cada video (mínimo que pidió Eze)
   cada_dias: 1
+  cada_dias_video:                       # (16/12) Eze: que no se repitan tanto; cada video con su propio ritmo
+    W_2fZJmF7T8: 3                       # análisis de Bitcoin en 55.000: salía todos los días (8 veces en una semana) -> ahora 1 cada 3 días
+    UGXrODOljvs: 2                       # el último video (computación cuántica): 1 cada 2 días
+    SzjUx9g4AGk: 2                       # prueba del bot Reversión Z: 1 cada 2 días en Telegram y X
   desde: "10:00"                         # no sale antes de esta hora (hora Argentina)
   dias_atras: 3                          # solo cuentan los videos subidos en los últimos 3 días
   ctas_historia:
     - "Video nuevo en YouTube · link en el perfil ↑"
     - "Mirá el video completo · link en el perfil ↑"
-  extender: {}                           # ej. {W_2fZJmF7T8: "2026-12-20"} para seguir hasta esa fecha
+  extender:                              # seguir promocionando después de los 10 días: id del video -> fecha
+    W_2fZJmF7T8: "2026-12-22"            # 2 veces más (19 y 22/12)
+    SzjUx9g4AGk: "2026-12-31"            # Reversión Z (pidió 1 cada 2 días)
   estrenos:                              # hora de estreno escrita a mano: no se promociona antes (por si no se puede leer la página)
     SzjUx9g4AGk: "2026-11-28T11:00:00-03:00"
   textos:                                # textos escritos a mano (le ganan a los de la IA)

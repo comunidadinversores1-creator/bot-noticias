@@ -2580,3 +2580,17 @@ def test_indicador_en_un_reel_recibe_la_guia_de_ciclo(corrida, red, tmp_path, mo
                           "guias": {"CICLO": {"link": "https://x.y/atlas", "mensaje": "Acá está: {link}"}}}
     assert c.correr() == 0
     assert hecho["dm"] == [("k1", "Acá está: https://x.y/atlas")]
+
+
+def test_menos_usado_no_repite_tema_aunque_la_memoria_se_recorte(corrida):
+    """16/12: la memoria guarda solo las últimas 200 charlas y el contador se frenaba: el mismo tema salía varios días."""
+    c = corrida("prueba")
+    lista = ["A?", {"pregunta": "B?", "datos": "x"}, "C?"]
+    nombre = lambda t: str(t.get("pregunta") if isinstance(t, dict) else t)
+    c.estado.datos["charlas"] = []
+    vistos = []
+    for _ in range(6):
+        e = c.menos_usado(lista, "ensenanza", nombre, 0)
+        vistos.append(nombre(e))
+        c.estado.datos["charlas"] = (c.estado.datos["charlas"] + [{"formato": "ensenanza", "tema": nombre(e)}])[-2:]   # memoria recortada
+    assert vistos == ["A?", "B?", "C?", "A?", "B?", "C?"]
