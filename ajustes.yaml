@@ -654,6 +654,20 @@ videos_youtube:
     - W_2fZJmF7T8                        # "BITCOIN ROMPERA LOS $55.000?" (24/11): se le había prometido a Eze y quedó afuera del RSS
 
 campanas_extra:
+  - activa: true                          # (16/12) historias de Exness: 1 por día en las 2 cuentas de IG, sin Telegram ni X (esos ya tienen las promos de Exness)
+    id: exness-historias
+    solo_historias: true
+    cada_dias: 1
+    desde: "19:30"                        # después de WEEX (16:00) y del carrusel (18:00): no se pisan
+    vence: "2026-12-31"
+    ctas_historia:
+      - "👆 Link en mi perfil"
+      - "Comentá BOT en mi último post"
+    historias:
+      - {imagen: assets/promos/exness-h1.jpg, titulo: "Te devuelvo el 20% de tus comisiones"}
+      - {imagen: assets/promos/exness-h2.jpg, titulo: "Mi bot Reversión Z es gratis"}
+      - {imagen: assets/promos/exness-h3.jpg, titulo: "Operá desde el celu, sin MetaTrader"}
+      - {imagen: assets/promos/exness-h4.jpg, titulo: "Operá estos activos y recibí 20% de vuelta"}
   - activa: true
     id: weex-copy-eze
     cada_dias: 1

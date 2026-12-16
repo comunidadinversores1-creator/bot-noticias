@@ -552,7 +552,8 @@ class Corrida:
         Sirve igual para otras campañas ('campanas_extra' en ajustes, ej. WEEX)."""
         c = c if c is not None else (self.cfg.get("campana_video") or {})
         variantes = [v for v in (c.get("variantes") or []) if str(v.get("texto") or "").strip()]
-        if not (self.real and verdadero(c.get("activa")) and variantes) or en_silencio(self.cfg, self.ahora):
+        solo = verdadero(c.get("solo_historias")) and bool(c.get("historias"))      # solo historias de IG (sin Telegram ni X)
+        if not (self.real and verdadero(c.get("activa")) and (variantes or solo)) or en_silencio(self.cfg, self.ahora):
             return False
         if self.promo_vencida(c):
             return False
@@ -565,16 +566,17 @@ class Corrida:
                 return False
         if (desde and local.time() < desde) and not self.forzar:
             return False
-        ultima_promo = self.estado.ultima_fecha("promo")
-        if ultima_promo is not None and (self.ahora - ultima_promo).total_seconds() < 3600:
-            return False                                 # nunca pegada a otra promo
         vuelta = int(mem.get("vuelta", 0))
-        v = variantes[vuelta % len(variantes)]
-        promo = {"id": str(c.get("id") or "video"), "nombre": "Campaña: " + str(v.get("titulo_historia") or ""),
-                 "imagen": v.get("imagen") or "", "texto_x": v.get("texto_x") or ""}
-        resultado = self.promo_con_texto_propio(promo, str(v["texto"]).strip(), 90 + vuelta % 3)
-        if resultado != "ok":
-            return False
+        if not solo:
+            ultima_promo = self.estado.ultima_fecha("promo")
+            if ultima_promo is not None and (self.ahora - ultima_promo).total_seconds() < 3600:
+                return False                             # nunca pegada a otra promo
+            v = variantes[vuelta % len(variantes)]
+            promo = {"id": str(c.get("id") or "video"), "nombre": "Campaña: " + str(v.get("titulo_historia") or ""),
+                     "imagen": v.get("imagen") or "", "texto_x": v.get("texto_x") or ""}
+            resultado = self.promo_con_texto_propio(promo, str(v["texto"]).strip(), 90 + vuelta % 3)
+            if resultado != "ok":
+                return False
         mem["ultima"], mem["vuelta"] = self.ahora.isoformat(), vuelta + 1
         self.estado.guardar()
         # Historias: la misma miniatura en las dos cuentas (cada una respeta su tope diario).

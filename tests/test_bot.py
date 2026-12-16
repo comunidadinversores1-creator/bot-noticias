@@ -2315,7 +2315,7 @@ def test_campana_weex_sale_una_vez_por_dia(corrida, red, tmp_path):
     """La campaña de WEEX (campanas_extra) sale en Telegram y X, una sola vez por día."""
     from bot.util import cargar_ajustes as _c
     _sin_la_fed(red)
-    weex = _c()["campanas_extra"][0]
+    weex = next(x for x in _c()["campanas_extra"] if x["id"] == "weex-copy-eze")
     c = corrida(ahora=datetime(2026, 12, 11, 19, 15, tzinfo=timezone.utc))
     c.cfg["campanas_extra"] = [weex]
     assert c.correr() == 0
@@ -2594,3 +2594,20 @@ def test_menos_usado_no_repite_tema_aunque_la_memoria_se_recorte(corrida):
         vistos.append(nombre(e))
         c.estado.datos["charlas"] = (c.estado.datos["charlas"] + [{"formato": "ensenanza", "tema": nombre(e)}])[-2:]   # memoria recortada
     assert vistos == ["A?", "B?", "C?", "A?", "B?", "C?"]
+
+
+def test_campana_exness_solo_historias_sin_telegram_ni_x(corrida, red, monkeypatch):
+    """16/12: las historias de Exness salen 1 por día en las 2 cuentas de IG, sin Telegram ni X, y rotan."""
+    from bot.util import cargar_ajustes as _c
+    _sin_la_fed(red)
+    ex = next(x for x in _c()["campanas_extra"] if x["id"] == "exness-historias")
+    assert ex["solo_historias"] and len(ex["historias"]) == 4
+    c = corrida(ahora=datetime(2026, 12, 16, 23, 0, tzinfo=timezone.utc))
+    c.cfg["campanas_extra"] = [ex]
+    subidas = []
+    monkeypatch.setattr(c, "historias_activas", lambda: True)
+    monkeypatch.setattr(c, "subir_historia", lambda cuenta, html_, tipo: subidas.append(cuenta) or True)
+    assert c.tal_vez_campana_video(ex) is True
+    assert subidas == ["ezebagnato", "comunidad"] and not red.x_posts and not red.telegram_fotos
+    assert c.tal_vez_campana_video(ex) is False                  # ya salió hoy
+    assert c.estado.datos["campanas"]["exness-historias"]["vuelta"] == 1
