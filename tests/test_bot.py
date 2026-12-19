@@ -2656,3 +2656,13 @@ def test_dm_con_palabra_de_guia_recibe_la_guia_y_no_se_repite(corrida, monkeypat
     assert len(enviados) == 1 and enviados[0][0] == "u1" and "vipCode=comuni20" in enviados[0][1]
     c.tal_vez_dms_ig()
     assert len(enviados) == 1                            # el mismo mensaje no se contesta dos veces
+
+
+def test_video_nuevo_sale_a_diario_y_a_la_semana_pasa_a_cada_2_dias(corrida):
+    from datetime import datetime, timedelta
+    c = corrida()
+    cfg = {"cada_dias": 1, "cada_dias_video": {}, "ritmo_luego": {"V": {"diarios": 7, "despues": 2}}}
+    inicio = c.ahora - timedelta(days=3)
+    assert c.ritmo_video(cfg, {"id": "V", "inicio": inicio.isoformat()}) == 1
+    assert c.ritmo_video(cfg, {"id": "V", "inicio": (c.ahora - timedelta(days=8)).isoformat()}) == 2
+    assert c.ritmo_video(cfg, {"id": "otro", "inicio": inicio.isoformat()}) == 1

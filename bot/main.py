@@ -677,7 +677,7 @@ class Corrida:
                     (RAIZ / ruta).write_bytes(foto)
             campana = {
                 "activa": True, "id": f"yt-{camp['id']}",
-                "cada_dias": int((c.get("cada_dias_video") or {}).get(camp["id"], c.get("cada_dias", 1))),   # cada video puede tener su propio ritmo
+                "cada_dias": self.ritmo_video(c, camp),   # cada video puede tener su propio ritmo
                 "desde": str(c.get("desde") or "10:00"), "vence": self.vence_video(c, camp).isoformat(),
                 "ctas_historia": c.get("ctas_historia") or ["Video nuevo en YouTube · link en el perfil ↑"],
                 # Textos escritos a mano en ajustes ("textos": id del video -> lista) reemplazan a los de la IA.
@@ -686,6 +686,21 @@ class Corrida:
             if self.tal_vez_campana_video(campana):
                 return True                               # una por corrida: la otra sale en la próxima
         return False
+
+    def ritmo_video(self, c: dict, camp: dict) -> int:
+        """Cada cuántos días sale un video. 'ritmo_luego' (id: {diarios: N, despues: M}) lo deja en el ritmo normal
+        los primeros N días y después pasa a uno más lento (cada M días)."""
+        base = int((c.get("cada_dias_video") or {}).get(camp["id"], c.get("cada_dias", 1)))
+        plan = (c.get("ritmo_luego") or {}).get(camp["id"])
+        if isinstance(plan, dict):
+            try:
+                inicio = datetime.fromisoformat(camp["inicio"]).astimezone(zona(self.cfg)).date()
+                hoy = self.ahora.astimezone(zona(self.cfg)).date()
+                if (hoy - inicio).days >= int(plan.get("diarios", 7)):
+                    return int(plan.get("despues", 2))
+            except (KeyError, ValueError):
+                pass
+        return base
 
     def vence_video(self, c: dict, camp: dict) -> date:
         """Último día de la promo de un video: 'dias_campana' días desde que arrancó, o la fecha que

@@ -503,8 +503,12 @@ videos_youtube:
     - "Mirá el video completo · link en el perfil ↑"
   pausados:                              # videos que NO se promocionan más (16/12, Eze: el de Bitcoin en 55.000 no sale más)
     - W_2fZJmF7T8
+    - SzjUx9g4AGk                        # (19/12) Eze: el de Reversión Z también se frena
+  ritmo_luego:                           # (19/12) la Clase 2 sale 1 vez por día los primeros 7 días y después cada 2 días
+    EUwHko4HGag: {diarios: 7, despues: 2}
   extender:                              # seguir promocionando después de los 10 días: id del video -> fecha
     SzjUx9g4AGk: "2026-12-31"            # Reversión Z (pidió 1 cada 2 días)
+    EUwHko4HGag: "2026-12-31"            # Clase 2 de Exness Terminal: sigue después de los 10 días, cada 2 días desde el 7.º
   estrenos:                              # hora de estreno escrita a mano: no se promociona antes (por si no se puede leer la página)
     SzjUx9g4AGk: "2026-11-28T11:00:00-03:00"
   textos:                                # textos escritos a mano (le ganan a los de la IA)
