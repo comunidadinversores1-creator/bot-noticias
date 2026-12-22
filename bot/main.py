@@ -2675,14 +2675,22 @@ class Corrida:
                 cuenta_cta[cuenta] = int(cuenta_cta.get(cuenta, 0)) + 1
 
     def tal_vez_comentarios_ig(self) -> None:
+        """Responde comentarios con palabra clave en las dos cuentas de Instagram."""
+        for cuenta in ("ezebagnato", "comunidad"):
+            try:
+                self._comentarios_ig_cuenta(cuenta)
+            except Exception as error:  # una cuenta con problemas no frena a la otra
+                log.warning("Instagram comentarios (%s): %s", cuenta, error)
+
+    def _comentarios_ig_cuenta(self, cuenta: str) -> None:
         """A quien comenta la palabra de un carrusel (ej. BITCOIN) le manda la guía por DM y le responde el comentario."""
         g = self.estado.datos["ig"]
         guias = {ig_plan.sin_tildes(k).upper(): v for k, v in ((self.cfg.get("instagram") or {}).get("guias") or {}).items()}
-        t = instagram.llave("ezebagnato", g)
+        t = instagram.llave(cuenta, g)
         if not (guias and t):
             return
         recientes = []
-        for h in g.get("historial") or []:
+        for h in (g.get("historial") or []) if cuenta == "ezebagnato" else []:
             try:
                 if h.get("media_id") and (self.ahora - datetime.fromisoformat(h["fecha"])).days <= 7:
                     recientes.append(h)
@@ -2756,8 +2764,8 @@ class Corrida:
         g["respondidos"] = list(hechos)[-2000:]
         self.estado.guardar()
         if sin_permiso:
-            self.avisar("ig_sin_permiso_comentarios",
-                        f"Instagram dice que hay comentarios en {len(sin_permiso)} publicaciones de @ezebagnato, pero no me deja leerlos: "
+            self.avisar("ig_sin_permiso_comentarios_" + cuenta,
+                        f"Instagram dice que hay comentarios en {len(sin_permiso)} publicaciones de la cuenta «{cuenta}», pero no me deja leerlos: "
                         "a la llave le falta el permiso de comentarios (instagram_business_manage_comments). "
                         "Hay que generar una llave nueva con ese permiso y con el de mensajes, y pegarla en GitHub (IG_TOKEN_EZEBAGNATO).",
                         cada_horas=24)

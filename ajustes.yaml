@@ -1677,6 +1677,11 @@ instagram:
       mensaje: "¡Hola! 📊 Acá tenés mi indicador BTC Cycle Atlas Pro, para ver dónde empiezan y terminan los ciclos alcistas y bajistas de Bitcoin:\n\n1️⃣ Registrate en WEEX con mi link: https://www.weex.com/es-ES/register?vipCode=comuni20\n2️⃣ Descargá el indicador: {link}\n▶️ Cómo lo uso, en este video: https://youtu.be/5PvXxbE5pg8\n\nAdemás, con mi link de WEEX te devuelvo el 20% de tus comisiones al operar futuros.\n\n🏦 Y si querés operar en Exness, registrate con mi link y tenés mi VIP gratis: https://one.exnessonelink.com/a/ptf6lzlrc8\n\nEl indicador es una guía basada en ciclos pasados, no una promesa. Operar futuros implica riesgo de perder tu capital."
       respuesta: "¡Listo! Te mandé el indicador por DM 📩"
       respuesta_sin_dm: "¡Gracias! En un rato te lo mando por DM 📩"
+    COPY:
+      link: "https://www.weex.com/events/promo/copy-eze-1?qrType=activity&vipCode=lc7p"
+      mensaje: "¡Hola! 📈 Acá tenés la promo de copy trading de WEEX para mi comunidad:\n\n👉 {link}\n\nEntrá por ESE link para registrarte y que la promo quede asociada a tu cuenta.\n\nCopy trading es copiar las operaciones de otro trader dentro del propio exchange; los resultados pasados no garantizan resultados futuros. Operar con futuros implica riesgo de perder tu capital."
+      respuesta: "¡Listo! Te mandé la promo por DM 📩"
+      respuesta_sin_dm: "¡Gracias! En un rato te la mando por DM 📩"
     BONO:
       link: "https://www.weex.com/events/promo/eze-exclusive?qrType=activity&vipCode=lc7p"
       mensaje: "¡Hola! 🎁 Acá tenés la promo exclusiva de WEEX para mi comunidad (del 12 al 26/11):\n\n👉 {link}\n\nEntrá por ESE link y tocá \"Registrarme ahora\" para que cuenten tus depósitos.\n\n✅ 30 días de VIP 2 (primeros 50)\n✅ Depositás 100 USDT, los mantenés 3 días y operás 100 USDT en futuros → entre 20 y 100 USDT de prueba\n✅ 20% de cashback en tu depósito: hasta 200 USDT de prueba\n\nCupos limitados. Operar futuros con apalancamiento implica riesgo de perder tu capital."
