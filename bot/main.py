@@ -2724,6 +2724,17 @@ class Corrida:
                         cantidades[m["id"]] = int(m.get("comments_count") or 0)
             except instagram.ErrorInstagram as error:
                 log.warning("Instagram: no pude leer las publicaciones: %s", error)
+        # Si la llave guardada anda pero no deja leer comentarios, y la que se pegó en GitHub sí, se queda con la de GitHub.
+        secreta = (os.environ.get(instagram.CUENTAS[cuenta]) or "").strip()
+        con_comentarios = [m for m, n in cantidades.items() if n > 0]
+        if secreta and secreta != t and con_comentarios:
+            try:
+                if not instagram.comentarios(t, con_comentarios[0]) and instagram.comentarios(secreta, con_comentarios[0]):
+                    g.setdefault("llaves", {}).setdefault(cuenta, {}).update(cifrada=instagram.cifrar(secreta), renovada=0)
+                    t = secreta
+                    log.warning("Instagram (%s): la llave guardada no leía comentarios; uso la de GitHub.", cuenta)
+            except instagram.ErrorInstagram as error:
+                log.warning("Instagram (%s): no pude comparar llaves: %s", cuenta, error)
         log.info("Instagram comentarios: reviso %d publicaciones", len(revisar))
         sin_permiso: list[str] = []
         for media_id, palabras in revisar:
