@@ -2786,7 +2786,8 @@ class Corrida:
                         + f"\n\nLink: {next(iter(guias.values())).get('link', '')}", cada_horas=3)
 
     def tal_vez_dms_ig(self) -> None:
-        """Quien le escribe por DM una palabra de guía (INDICADOR, BOT, COPY…) recibe esa guía, igual que si comentara."""
+        """Quien le escribe por DM una palabra de guía (INDICADOR, BOT, COPY…) recibe esa guía, igual que si comentara.
+        Solo cuentan los mensajes cortos: en uno largo (ej. la propuesta de una marca) la palabra aparece de casualidad."""
         if not self.real:
             return
         g = self.estado.datos["ig"]
@@ -2804,11 +2805,14 @@ class Corrida:
             log.warning("Instagram DMs: %s", error)
             return
         hechos = set(g.get("dms_respondidos") or [])
+        maximo = int(cfg.get("dm_max_palabras", 5))
         enviados = 0
         for m in mensajes:
             if m["id"] in hechos or enviados >= 25:
                 continue
             texto = ig_plan.sin_tildes(m["texto"]).upper()
+            if len(re.findall(r"\w+", texto)) > maximo:
+                continue
             palabra = next((w for w in todas if re.search(rf"\b{re.escape(w)}\b", texto)), None)
             if not palabra:
                 continue

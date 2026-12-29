@@ -2658,6 +2658,24 @@ def test_dm_con_palabra_de_guia_recibe_la_guia_y_no_se_repite(corrida, monkeypat
     assert len(enviados) == 1                            # el mismo mensaje no se contesta dos veces
 
 
+def test_dm_largo_con_una_palabra_de_guia_no_se_contesta(corrida, monkeypatch):
+    from bot import instagram
+    c = corrida()
+    enviados = []
+    textos = {
+        "marca": "Hola Ezequiel, somos un broker y queremos trabajar con vos. Ofrecemos Bono del 100% y copy trading.",
+        "sola": "Bono", "corta": "Hola! me pasás el indicador? 🙌",
+    }
+    monkeypatch.setattr(instagram, "llave", lambda cuenta, g: "t")
+    monkeypatch.setattr(instagram, "quien_soy", lambda t: {"user_id": "yo", "username": "ezebagnato"})
+    monkeypatch.setattr(instagram, "mensajes_recibidos", lambda t, yo, limite=25: [
+        {"id": k, "de": k, "texto": v, "fecha": ""} for k, v in textos.items()])
+    monkeypatch.setattr(instagram, "responder_dm", lambda t, yo, a, texto: enviados.append(a))
+    c.real = True
+    c.tal_vez_dms_ig()
+    assert enviados == ["sola", "corta"]
+
+
 def test_video_nuevo_sale_a_diario_y_a_la_semana_pasa_a_cada_2_dias(corrida):
     from datetime import datetime, timedelta
     c = corrida()

@@ -1662,6 +1662,9 @@ instagram:
     "2026-12-19": weex-copy-3
   # También en reels y posts de los últimos 7 días (no solo en los carruseles del bot).
   guias_en_todo: true
+  # Por DM solo contesta mensajes de hasta esta cantidad de palabras ("indicador", "hola, me pasás el indicador").
+  # Los más largos (propuestas de marcas, charlas) los contesta Eze. Los comentarios no tienen este límite.
+  dm_max_palabras: 5
   # Otras palabras que mandan una guía que ya existe: quien comenta INDICADOR recibe la de CICLO.
   alias_guias:
     INDICADOR: CICLO
